@@ -469,6 +469,62 @@ p, .sub { color: var(--muted); }
 }
 .preset span { font-size: 11px; color: var(--muted); }
 
+/* Training plan (bodyweight / dumbbell) */
+.planrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed var(--line);
+}
+.planrow .customparts { margin-top: 0; }
+.chip svg { width: 14px; height: 14px; }
+.planopts { display: grid; gap: 10px; margin-top: 18px; }
+.planopt {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: #eef4f2;
+}
+.planopt:hover, .planopt.active { border-color: var(--accent); background: var(--accent-soft); }
+.planopt strong {
+  display: block;
+  font: 700 22px var(--head);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.planopt small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.planopt .pill { margin-left: 8px; vertical-align: middle; }
+.planicon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--accent-border);
+  background: var(--card1);
+  color: var(--accent);
+}
+.planicon svg { width: 30px; height: 30px; }
+#planChooser .planopts { margin-top: 14px; }
+@media (max-width: 420px) {
+  .planopt { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; padding: 12px; }
+  .planicon { width: 40px; height: 40px; }
+  .planicon svg { width: 24px; height: 24px; }
+  .planopt strong { font-size: 19px; }
+}
+
 .customparts {
   display: flex;
   flex-wrap: wrap;
@@ -624,6 +680,10 @@ p, .sub { color: var(--muted); }
   border-color: var(--accent);
 }
 .cell.gate {
+  /* undo the Daily Gate banner styles that share the .gate class */
+  display: block;
+  padding: 0;
+  margin: 0;
   background: var(--gold);
   border-color: #ffe8b8;
   box-shadow: 0 0 8px #f2ca8455;
@@ -687,6 +747,98 @@ p, .sub { color: var(--muted); }
 
 .log { padding-left: 19px; color: var(--muted); font-size: 13px; }
 .log li { margin: 7px 0; }
+
+/* Pages: only the current page's sections are shown; highlight it in the nav */
+.view-off { display: none !important; }
+.nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+
+/* Quest board / Stats when nobody is logged in */
+.lockedpanel { margin: 48px auto; max-width: 560px; text-align: center; padding: 34px 26px; }
+.lockedpanel h2 { margin: 12px 0 10px; }
+.lockedpanel .actions { justify-content: center; margin-top: 20px; }
+.lockedpanel .ey:before { display: none; }
+
+/* Page bodies start a little lower now that each page has one section */
+main > section:not(.hero) > .sectionhead:first-child { margin-top: 34px; }
+
+/* Stats: body profile, weigh-ins, weekly reports */
+.statsgrid { grid-template-columns: 1fr 1fr; }
+.navdot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  vertical-align: 2px;
+}
+.genderpick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.genderpick legend { padding: 0 4px; font-size: 13px; color: #ccd9d6; }
+.gopt {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card1);
+  cursor: pointer;
+}
+.gopt input { width: auto; margin: 0; display: inline; accent-color: var(--accent); }
+.gopt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-hi); }
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.fact strong { display: block; font: 600 24px var(--head); letter-spacing: .5px; }
+.fact small { display: block; font-size: 11px; color: var(--muted); }
+.fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
+form.inline { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-top: 12px; }
+form.inline label { flex: 1; min-width: 160px; }
+.weekstats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.weekstats > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+.weekstats strong { display: block; font: 600 22px var(--head); letter-spacing: .5px; }
+.chart { position: relative; margin-top: 14px; border-radius: 6px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.chart:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.charttip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 14px));
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card1);
+  box-shadow: 0 6px 18px #00000088;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.charttip strong { display: block; font-size: 15px; color: #eef4f2; }
+.charttip i { display: inline-block; width: 12px; height: 2px; margin-right: 6px; background: var(--accent); vertical-align: middle; }
+.empty { padding: 28px 10px; text-align: center; color: var(--muted); font-size: 13px; }
+.tableview { margin-top: 12px; font-size: 13px; }
+.tableview summary { cursor: pointer; color: var(--accent); }
+.tableview td { font-variant-numeric: tabular-nums; }
+.reports td, .reports th { padding: 9px 5px; font-size: 13px; }
+.reports td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 480px) {
+  .reports .wideonly { display: none; }
+  .reports td, .reports th { padding: 8px 3px; font-size: 12px; }
+}
+#report { width: min(600px, 94vw); }
 .backup { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -803,22 +955,30 @@ input {
   .scene svg.art { transform: none; }
 }
 </style>
+<script>
+  // Apply the logged-in hunter's theme before the page paints, so pages don't flash the default colours
+  try {
+    const h = JSON.parse(localStorage.getItem('arise.guild.v3') || '{}')[sessionStorage.getItem('arise.hunter.v3')];
+    if (h && h.theme) document.documentElement.dataset.theme = h.theme;
+  } catch (e) {}
+</script>
 </head>
 <body>
 <div class="bar">FIELD SYSTEM ONLINE &nbsp; / &nbsp; SEASON 01: THE AWAKENING</div>
 <div class="wrap">
   <header>
-    <a href="#home" class="brand" aria-label="Arise home">
+    <a href="#/" class="brand" aria-label="Arise home">
       <svg viewBox="0 0 32 40" aria-hidden="true">
         <path style="fill:var(--accent)" d="M15 1 30 35 17 29l-4-10-6 15-6 4z"/>
         <path style="fill:var(--accent-hi)" d="m18 0 14 25-7-3z"/>
       </svg>ARISE
     </a>
     <nav class="nav" id="nav">
-      <a href="#home">Base camp</a>
-      <a href="#daily" id="navQuest">Quest board</a>
-      <a href="#ranking">Rankings</a>
-      <a href="#rules">Field guide</a>
+      <a href="#/" data-nav="home">Base camp</a>
+      <a href="#/quests" data-nav="quests">Quest board</a>
+      <a href="#/stats" data-nav="stats">Stats<span class="navdot" id="statsDot" hidden title="Weigh-in due this week"></span></a>
+      <a href="#/rankings" data-nav="rankings">Rankings</a>
+      <a href="#/guide" data-nav="guide">Field guide</a>
     </nav>
     <div class="actions">
       <button class="btn ghost menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">
@@ -831,16 +991,16 @@ input {
   </header>
 
   <main>
-    <section class="hero" id="home">
+    <section data-view="home" class="hero" id="home">
       <div>
         <div class="ey" id="signal">Hunter recruitment • 001</div>
         <h1 id="headline">Small quests.<br><em>Real strength.</em></h1>
         <p class="lede" id="intro">Step into the guild. Pick today's focus, clear targeted quests, collect XP, and unlock higher hunter ranks, emblems, and themes.</p>
         <div class="actions">
           <button class="btn" id="join">Create my hunter ↗</button>
-          <a href="#rules" class="btn ghost">How it works</a>
+          <a href="#/guide" class="btn ghost" id="heroLink">How it works</a>
         </div>
-        <div class="proof">No equipment required · Progress saved on this device</div>
+        <div class="proof">Bodyweight or dumbbell plans · Progress saved on this device</div>
       </div>
       <div class="scene" id="scene" role="img" aria-label="Faceted armoured hunter standing above a luminous summoning ring">
         <div class="orbit"></div>
@@ -886,7 +1046,19 @@ input {
       </div>
     </section>
 
-    <section id="daily" hidden>
+    <section data-view="locked" id="locked" hidden>
+      <div class="panel lockedpanel">
+        <div class="ey">Guild access required</div>
+        <h2 id="lockedTitle">Log in to see your quest board</h2>
+        <p id="lockedText">Your quests, streak and hunter dossier are saved to your hunter on this device.</p>
+        <div class="actions">
+          <button class="btn" data-auth="login">Hunter login</button>
+          <button class="btn ghost" data-auth="create">Create my hunter ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section data-view="quests" id="daily" hidden>
       <div class="sectionhead">
         <div>
           <div class="ey">Personal training terminal</div>
@@ -902,15 +1074,26 @@ input {
             <span class="label" id="clears"></span>
           </div>
 
-          <div class="focusbox">
-            <span class="label">Choose a preset raid or pick 1–2 custom body parts</span>
-            <div class="presets" id="presets"></div>
-            <div class="customparts" id="customParts"></div>
+          <div id="planChooser" hidden>
+            <p style="margin-top:6px">Choose how you want to train today. Your quests appear as soon as you pick.</p>
+            <div class="planopts" id="planOpts"></div>
           </div>
 
-          <div class="gate" id="gate"></div>
-          <div id="tasks"></div>
-          <p style="margin-top:12px">Clear 1 quest to keep your streak. Clear 3 quests in today's focus to seal the Daily Gate (+50 XP). Goals scale up automatically as your body parts level up.</p>
+          <div id="raidBody" hidden>
+            <div class="focusbox">
+              <div class="planrow">
+                <span class="label">Training plan</span>
+                <div class="customparts" id="planSwitch"></div>
+              </div>
+              <span class="label">Choose a preset raid or pick 1–2 custom body parts</span>
+              <div class="presets" id="presets"></div>
+              <div class="customparts" id="customParts"></div>
+            </div>
+
+            <div class="gate" id="gate"></div>
+            <div id="tasks"></div>
+            <p style="margin-top:12px">Clear 1 quest to keep your streak. Clear 3 quests in today's focus to seal the Daily Gate (+50 XP). Goals scale up automatically as your body parts level up.</p>
+          </div>
         </article>
 
         <article class="panel" id="dossier">
@@ -923,7 +1106,12 @@ input {
             </div>
           </div>
           <p id="promotion" style="margin-top:16px"></p>
-          <div class="track"><i id="rankbar"></i></div>
+          <div class="track" title="Progress to next rank"><i id="rankbar"></i></div>
+          <div class="row between label" style="margin-top:12px">
+            <span id="levelLine"></span>
+            <span id="levelXp"></span>
+          </div>
+          <div class="track" title="Progress to next Hunter Level"><i id="levelbar" style="background:var(--gold)"></i></div>
 
           <div class="ey" style="margin-top:22px">Rank themes</div>
           <div class="theme-list" id="themeList"></div>
@@ -957,33 +1145,94 @@ input {
       </div>
     </section>
 
-    <section id="rules">
+    <section data-view="stats" id="bodyStats" hidden>
       <div class="sectionhead">
         <div>
-          <div class="ey">Field manual / 01</div>
-          <h2>Play the long game.</h2>
+          <div class="ey">Body tracker</div>
+          <h2>Hunter stats</h2>
         </div>
+        <span class="label" id="weekLabel"></span>
       </div>
-      <div class="band">
-        <article class="tile">
-          <span class="num">01 / FOCUS RAIDS</span>
-          <h3>Target, don't burn out.</h3>
-          <p>Pick a daily raid (Push, Pull, Legs, Conditioning) or any 1–2 body parts. Clear 3 quests to seal the Daily Gate for +50 bonus XP.</p>
+
+      <div class="grid statsgrid">
+        <article class="panel">
+          <h3>Body profile</h3>
+          <div id="bodySetup">
+            <p style="margin-top:8px">Set up your body profile to track your weight every week. Your gender is saved once and never asked again.</p>
+            <form id="bodyForm" novalidate>
+              <fieldset class="genderpick">
+                <legend>Gender <span class="sub">(saved permanently)</span></legend>
+                <label class="gopt"><input type="radio" name="gender" value="male"> Male</label>
+                <label class="gopt"><input type="radio" name="gender" value="female"> Female</label>
+                <label class="gopt"><input type="radio" name="gender" value="other"> Other</label>
+              </fieldset>
+              <label>Height (cm)
+                <input id="heightInput" type="number" inputmode="decimal" min="100" max="250" step="0.1" placeholder="e.g. 172">
+              </label>
+              <label>Current weight (kg)
+                <input id="startWeight" type="number" inputmode="decimal" min="25" max="300" step="0.1" placeholder="e.g. 68.5">
+              </label>
+              <div class="error" id="bodyError" role="alert"></div>
+              <button class="btn">Save body profile</button>
+            </form>
+          </div>
+          <div id="bodyView" hidden>
+            <div class="facts" id="bodyFacts"></div>
+            <p class="sub" style="font-size:12px;margin-top:10px">BMI and ideal weight are rough guides. They don't account for muscle mass.</p>
+            <details class="tableview">
+              <summary>Update height</summary>
+              <form id="heightForm" class="inline" novalidate>
+                <label>Height (cm)
+                  <input id="heightEdit" type="number" inputmode="decimal" min="100" max="250" step="0.1">
+                </label>
+                <button class="btn ghost">Save height</button>
+              </form>
+              <div class="error" id="heightError" role="alert"></div>
+            </details>
+          </div>
         </article>
-        <article class="tile">
-          <span class="num">02 / OVERLOAD &amp; RECOVERY</span>
-          <h3>Grow stronger each level.</h3>
-          <p>Rested muscles earn +20% XP. As a body part levels up, quest targets scale up slightly so your workouts grow with you.</p>
-        </article>
-        <article class="tile">
-          <span class="num">03 / RANK UNLOCKS</span>
-          <h3>Earn emblems &amp; themes.</h3>
-          <p>Every rank forges a new Hunter Emblem and unlocks a new armor theme: Jade (E) → System Cyan (D) → Red Gate (C) → Obsidian Gold (B) → Shadow Monarch (A+).</p>
+
+        <article class="panel">
+          <h3>Weekly weigh-in</h3>
+          <p id="weighStatus" style="margin-top:8px"></p>
+          <form id="weighForm" class="inline" novalidate>
+            <label>Today's weight (kg)
+              <input id="weighInput" type="number" inputmode="decimal" min="25" max="300" step="0.1" placeholder="e.g. 68.2">
+            </label>
+            <button class="btn">Log weight</button>
+          </form>
+          <div class="error" id="weighError" role="alert"></div>
+          <div class="ey" style="margin-top:20px">This week so far</div>
+          <div class="weekstats" id="weekNow"></div>
         </article>
       </div>
+
+      <article class="panel" style="margin-top:16px">
+        <div class="row between" style="align-items:start">
+          <div>
+            <h3>Weight trend</h3>
+            <span class="label">Average weight per week, last 12 weeks</span>
+          </div>
+          <span class="label" id="trendDelta"></span>
+        </div>
+        <div class="chart" id="weightChart"></div>
+        <details class="tableview">
+          <summary>Show as table</summary>
+          <table>
+            <thead><tr><th>WEEK</th><th>AVG WEIGHT</th><th>CHANGE</th><th>WEIGH-INS</th></tr></thead>
+            <tbody id="weightTable"></tbody>
+          </table>
+        </details>
+      </article>
+
+      <article class="panel" style="margin-top:16px">
+        <h3>Weekly reports</h3>
+        <p class="label" style="margin-top:6px">A new report is created at the end of every week (Monday to Sunday).</p>
+        <div id="reportList"></div>
+      </article>
     </section>
 
-    <section id="ranking">
+    <section data-view="rankings" id="ranking">
       <div class="sectionhead">
         <div>
           <div class="ey">Guild registry / local</div>
@@ -994,9 +1243,35 @@ input {
       <div class="panel">
         <p id="rankdesc">Hunters on this device, ordered by total quest XP. Equal scores share a place.</p>
         <table aria-describedby="rankdesc">
-          <thead><tr><th>PLACE</th><th>HUNTER</th><th>RANK</th><th>XP</th></tr></thead>
+          <thead><tr><th>PLACE</th><th>HUNTER</th><th>RANK</th><th>LEVEL</th><th>XP</th></tr></thead>
           <tbody id="leaders"></tbody>
         </table>
+      </div>
+    </section>
+
+    <section data-view="guide" id="rules">
+      <div class="sectionhead">
+        <div>
+          <div class="ey">Field manual / 01</div>
+          <h2>Play the long game.</h2>
+        </div>
+      </div>
+      <div class="band">
+        <article class="tile">
+          <span class="num">01 / FOCUS RAIDS</span>
+          <h3>Target, don't burn out.</h3>
+          <p>Choose a bodyweight or dumbbell plan, then pick a daily raid (Push, Pull, Legs, Conditioning) or any 1–2 body parts. Clear 3 quests to seal the Daily Gate for +50 bonus XP.</p>
+        </article>
+        <article class="tile">
+          <span class="num">02 / OVERLOAD &amp; RECOVERY</span>
+          <h3>Grow stronger each level.</h3>
+          <p>Rested muscles earn +20% XP. As a body part levels up, quest targets scale up slightly so your workouts grow with you.</p>
+        </article>
+        <article class="tile">
+          <span class="num">03 / RANK UNLOCKS</span>
+          <h3>Earn emblems &amp; themes.</h3>
+          <p>XP raises your Hunter Level, and levels unlock ranks. Each rank needs more levels than the last: <span id="rankLadder">E Lv.1 → D Lv.6 → C Lv.16 → B Lv.31 → A Lv.51 → S Lv.76</span>. Every rank forges a new emblem and unlocks an armor theme.</p>
+        </article>
       </div>
     </section>
   </main>
@@ -1004,7 +1279,7 @@ input {
   <footer>
     <b>ARISE / HUNTER FITNESS</b>
     <span>Device-local edition · No cloud sync</span>
-    <a href="#home">Back to base ↑</a>
+    <a href="#/">Back to base ↑</a>
   </footer>
 </div>
 
@@ -1027,7 +1302,7 @@ input {
   <h2 id="authTitle">Hunter login</h2>
   <form id="form">
     <label>Hunter name
-      <input id="nameInput" required minlength="2" maxlength="20" pattern="[A-Za-z0-9_ -]{2,20}" title="2–20 letters, numbers, spaces, underscores or hyphens" autocomplete="username">
+      <input id="nameInput" required minlength="2" maxlength="20" pattern="[A-Za-z0-9_ \-]{2,20}" title="2–20 letters, numbers, spaces, underscores or hyphens" autocomplete="username">
     </label>
     <label>Password
       <input id="pass" required type="password" minlength="8" maxlength="128" autocomplete="current-password">
@@ -1038,6 +1313,27 @@ input {
   <button class="link" id="switchAuth">New here? Create a hunter</button>
   <p class="sub" style="font-size:12px">This login separates profiles in this browser. Profiles are not encrypted or synced. Use a unique password. Clearing browser data removes your hunters.</p>
 </dialog>
+
+<dialog id="report" aria-labelledby="reportTitle">
+  <div class="row between">
+    <span class="ey" id="reportEy">Weekly report</span>
+    <button class="x" id="closeReport" aria-label="Close report">×</button>
+  </div>
+  <h2 id="reportTitle"></h2>
+  <p class="label" id="reportRange" style="margin-top:6px"></p>
+  <p id="reportNote" style="margin-top:12px"></p>
+  <div class="weekstats" id="reportStats"></div>
+  <div class="chart" id="reportChart"></div>
+  <form id="reportWeigh" class="inline" novalidate hidden>
+    <label>Start this week with a weigh-in (kg)
+      <input id="reportWeighInput" type="number" inputmode="decimal" min="25" max="300" step="0.1" placeholder="e.g. 68.2">
+    </label>
+    <button class="btn">Log weight</button>
+  </form>
+  <div class="error" id="reportWeighError" role="alert"></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
 
 <dialog id="focus">
   <div class="row between">
@@ -1056,32 +1352,128 @@ input {
   <p id="focusProgress" style="margin-top:12px"></p>
 </dialog>
 
-<div id="toast" class="toast" role="status" hidden></div>
-
 <script>
 'use strict';
+
+/* ---------- PAGES (all inside this one file) ----------
+   Each nav link opens its own page view; only that page is shown, nothing else below it.
+     #/          Base camp      #/quests   Quest board     #/stats   Stats
+     #/rankings  Rankings       #/guide    Field guide
+   Every <section data-view="..."> belongs to one page. */
+const PAGES = {
+  home: 'ARISE • Hunter Fitness',
+  quests: 'Quest board • ARISE Hunter Fitness',
+  stats: 'Stats • ARISE Hunter Fitness',
+  rankings: 'Rankings • ARISE Hunter Fitness',
+  guide: 'Field guide • ARISE Hunter Fitness'
+};
+const LOCKED_TEXT = {
+  quests: ['Log in to see your quest board', 'Your quests, streak and hunter dossier are saved to your hunter on this device.'],
+  stats: ['Log in to see your stats', 'Track your weight every week and get a report with a graph at the end of each week.']
+};
+// Older links (#daily, #ranking …) still open the right page
+const OLD_LINKS = { '#daily': 'quests', '#dossier': 'quests', '#bodyStats': 'stats', '#ranking': 'rankings', '#rules': 'guide', '#home': 'home' };
+
+function pageFromHash() {
+  const h = location.hash;
+  if (OLD_LINKS[h]) return OLD_LINKS[h];
+  const name = h.replace(/^#\/?/, '');
+  return Object.hasOwn(PAGES, name) ? name : 'home';
+}
+
+let PAGE = pageFromHash();
+let GATED = false; // set by showPage: Quest board and Stats need a logged-in hunter
 
 const $ = id => document.getElementById(id);
 const auth = $('auth');
 const focusBox = $('focus');
+const reportBox = $('report');
 const KEY = 'arise.guild.v3';
 const SESSION = 'arise.hunter.v3';
 const GATE_GOAL = 3;
 const GATE_BONUS = 50;
 const REST_SEC = 30;
-const STAR_STEP = 1500;
+
+/* ---------- HUNTER LEVEL & LEVEL-GATED RANKS ----------
+   XP  -> Hunter Level -> Rank.
+   Ranks are earned by reaching a Hunter Level, not an XP total, and each
+   rank needs MORE levels than the one before it (default gaps 5, 10, 15, 20, 25…):
+     E Lv.1 → D Lv.6 → C Lv.16 → B Lv.31 → A Lv.51 → S Lv.76 → S★1 Lv.106 → S★2 Lv.141 …
+   Tune the four constants below to rebalance the whole ladder. */
+const LEVEL_BASE = 100;      // XP needed to go from Lv.1 to Lv.2
+const LEVEL_GROWTH = 10;     // every later level costs this much more XP
+const RANK_GAP_START = 5;    // levels needed to go from E to D
+const RANK_GAP_GROWTH = 5;   // each later rank needs this many extra levels
+const RANK_NAMES = ['E', 'D', 'C', 'B', 'A', 'S'];
+const S_STEP = RANK_NAMES.length - 1;
+
+function cleanXp(xp) {
+  return Number.isFinite(xp) && xp > 0 ? xp : 0;
+}
+
+// XP it costs to climb from `level` to `level + 1`
+function levelCost(level) {
+  return LEVEL_BASE + LEVEL_GROWTH * (level - 1);
+}
+
+// Total lifetime XP needed to stand at `level`
+function xpForLevel(level) {
+  const n = level - 1;
+  return LEVEL_BASE * n + LEVEL_GROWTH * n * (n - 1) / 2;
+}
+
+function levelInfo(xp) {
+  xp = cleanXp(xp);
+  let level = 1;
+  while (xp >= xpForLevel(level + 1)) level++;
+  const into = xp - xpForLevel(level);
+  const cost = levelCost(level);
+  return { level, into, cost, toNext: cost - into, pct: (into / cost) * 100 };
+}
+
+function hunterLevel(xp) {
+  return levelInfo(xp).level;
+}
+
+// Hunter Level needed for rank step i (0 = E, 1 = D, … 5 = S, 6 = S★1, …)
+function rankLevel(step) {
+  return 1 + RANK_GAP_START * step + RANK_GAP_GROWTH * step * (step - 1) / 2;
+}
+
+function rankStep(xp) {
+  const level = hunterLevel(xp);
+  let step = 0;
+  while (level >= rankLevel(step + 1)) step++;
+  return step;
+}
+
+function stepName(step) {
+  return step <= S_STEP ? RANK_NAMES[step] : `S ★${step - S_STEP}`;
+}
+
+function rankLadderText() {
+  return RANK_NAMES.map((r, i) => `${r} Lv.${rankLevel(i)}`).join(' → ');
+}
 
 /* ---------- RANK-UNLOCKED THEMES ---------- */
 const THEMES = [
-  { id: 'jade',   name: 'Jade Warden',    reqRank: 'E', minXp: 0,    bg: '#090d13', dot: '#84f5c2' },
-  { id: 'system', name: 'System Cyan',    reqRank: 'D', minXp: 200,  bg: '#050a12', dot: '#38e8ff' },
-  { id: 'red',    name: 'Red Gate',       reqRank: 'C', minXp: 600,  bg: '#0c0809', dot: '#ff5c77' },
-  { id: 'gold',   name: 'Obsidian Gold',  reqRank: 'B', minXp: 1200, bg: '#09090b', dot: '#e5c17b' },
-  { id: 'shadow', name: 'Shadow Monarch', reqRank: 'A', minXp: 2200, bg: '#07060d', dot: '#a78bfa' }
+  { id: 'jade',   name: 'Jade Warden',    reqRank: 'E', bg: '#090d13', dot: '#84f5c2' },
+  { id: 'system', name: 'System Cyan',    reqRank: 'D', bg: '#050a12', dot: '#38e8ff' },
+  { id: 'red',    name: 'Red Gate',       reqRank: 'C', bg: '#0c0809', dot: '#ff5c77' },
+  { id: 'gold',   name: 'Obsidian Gold',  reqRank: 'B', bg: '#09090b', dot: '#e5c17b' },
+  { id: 'shadow', name: 'Shadow Monarch', reqRank: 'A', bg: '#07060d', dot: '#a78bfa' }
 ];
 
+function themeLevel(t) {
+  return rankLevel(RANK_NAMES.indexOf(t.reqRank));
+}
+
+function themeUnlocked(xp, t) {
+  return rankStep(xp) >= RANK_NAMES.indexOf(t.reqRank);
+}
+
 function highestUnlockedTheme(xp) {
-  return THEMES.filter(t => xp >= t.minXp).at(-1) || THEMES[0];
+  return THEMES.filter(t => themeUnlocked(xp, t)).at(-1) || THEMES[0];
 }
 
 function applyTheme(id) {
@@ -1165,7 +1557,149 @@ const quests = [
   { id: 'x3', part: 'Cardio', name: 'High knees', level: 'Hard', unit: 'sec', goal: 30, step: 10, tip: 'Run in place, lifting your knees to hip height. Rest if you feel dizzy.' }
 ];
 
-const ranks = [['E', 0], ['D', 200], ['C', 600], ['B', 1200], ['A', 2200], ['S', 3600]];
+/* ---------- DUMBBELL PLAN ----------
+   Same 7 body parts and Easy / Medium / Hard tiers as the bodyweight plan, so
+   part levels, overload scaling, XP and the Daily Gate all work the same way. */
+const dumbbellQuests = [
+  { id: 'dc1', part: 'Chest', name: 'Dumbbell floor press', level: 'Easy', unit: 'reps', goal: 10, step: 5, tip: 'Lie on your back, knees bent, a dumbbell in each hand. Press up until your arms are straight, then lower until your elbows touch the floor.' },
+  { id: 'dc2', part: 'Chest', name: 'Squeeze press', level: 'Medium', unit: 'reps', goal: 10, step: 5, tip: 'Lie on the floor and hold the dumbbells pressed together over your chest. Keep squeezing them together as you lower and press.' },
+  { id: 'dc3', part: 'Chest', name: 'Floor flyes', level: 'Hard', unit: 'reps', goal: 12, step: 4, tip: 'Lie on your back, arms up with a slight bend in the elbows. Open your arms wide until your upper arms touch the floor, then bring them back together.' },
+
+  { id: 'dl1', part: 'Legs', name: 'Goblet squats', level: 'Easy', unit: 'reps', goal: 10, step: 5, tip: 'Hold one dumbbell upright against your chest. Sit back and down with your heels flat, then stand tall.' },
+  { id: 'dl2', part: 'Legs', name: 'Dumbbell reverse lunges', level: 'Medium', unit: 'reps', goal: 12, step: 4, tip: 'A dumbbell in each hand. Step one foot back and lower your back knee toward the floor. Alternate legs.' },
+  { id: 'dl3', part: 'Legs', name: 'Romanian deadlifts', level: 'Hard', unit: 'reps', goal: 12, step: 4, tip: 'Dumbbells in front of your thighs. Push your hips back with a flat back and soft knees, lower to mid-shin, then stand tall.' },
+
+  { id: 'da1', part: 'Arms', name: 'Biceps curls', level: 'Easy', unit: 'reps', goal: 10, step: 5, tip: 'Elbows tucked at your sides. Curl the dumbbells up, then lower them slowly. No swinging.' },
+  { id: 'da2', part: 'Arms', name: 'Hammer curls', level: 'Medium', unit: 'reps', goal: 12, step: 4, tip: 'Palms facing each other. Curl up and lower slowly while your elbows stay still.' },
+  { id: 'da3', part: 'Arms', name: 'Overhead triceps extension', level: 'Hard', unit: 'reps', goal: 12, step: 4, tip: 'Hold one dumbbell with both hands above your head. Bend your elbows to lower it behind your head, then press it back up.' },
+
+  { id: 'db1', part: 'Back', name: 'Supported one-arm rows', level: 'Easy', unit: 'reps', goal: 10, step: 5, tip: 'One hand and knee on a chair or sofa. Pull the dumbbell up to your hip, then lower it. Switch sides halfway.' },
+  { id: 'db2', part: 'Back', name: 'Bent-over rows', level: 'Medium', unit: 'reps', goal: 12, step: 4, tip: 'Hinge forward with a flat back, dumbbells hanging. Pull them to your lower ribs, squeeze your shoulder blades, lower slowly.' },
+  { id: 'db3', part: 'Back', name: 'Reverse flyes', level: 'Hard', unit: 'reps', goal: 12, step: 4, tip: 'Hinge forward with a flat back. Raise light dumbbells out to the sides with soft elbows until they reach shoulder height.' },
+
+  { id: 'dk1', part: 'Core', name: 'Weighted dead bug', level: 'Easy', unit: 'reps', goal: 10, step: 5, tip: 'Lie on your back holding one dumbbell over your chest. Lower one leg at a time while your lower back stays on the floor.' },
+  { id: 'dk2', part: 'Core', name: 'Russian twists', level: 'Medium', unit: 'reps', goal: 16, step: 8, tip: 'Sit and lean back slightly, holding one dumbbell with both hands. Turn it side to side. Keep your feet down if needed.' },
+  { id: 'dk3', part: 'Core', name: 'Suitcase hold', level: 'Hard', unit: 'sec', goal: 40, step: 10, tip: 'Stand tall holding one heavy dumbbell at your side without leaning. Switch hands halfway.' },
+
+  { id: 'df1', part: 'Forearms', name: 'Dumbbell wrist curls', level: 'Easy', unit: 'reps', goal: 12, step: 4, tip: 'Forearms on your thighs, palms up. Curl the dumbbells up using only your wrists, then lower slowly.' },
+  { id: 'df2', part: 'Forearms', name: 'Reverse wrist curls', level: 'Medium', unit: 'reps', goal: 12, step: 4, tip: 'Same position with palms facing down. Lift the backs of your hands, then lower slowly. Use a lighter weight.' },
+  { id: 'df3', part: 'Forearms', name: "Farmer's hold", level: 'Hard', unit: 'sec', goal: 30, step: 10, tip: 'Stand tall with a heavy dumbbell in each hand. Grip hard and keep your shoulders back and down.' },
+
+  { id: 'dx1', part: 'Cardio', name: 'Weighted march', level: 'Easy', unit: 'min', goal: 4, step: 2, tip: 'Hold light dumbbells at your sides and march in place at a steady pace.' },
+  { id: 'dx2', part: 'Cardio', name: 'Dumbbell punches', level: 'Medium', unit: 'sec', goal: 30, step: 10, tip: 'Hold very light dumbbells and punch forward, alternating arms. Keep your core tight and do not lock your elbows.' },
+  { id: 'dx3', part: 'Cardio', name: 'Thrusters', level: 'Hard', unit: 'reps', goal: 10, step: 5, tip: 'Dumbbells at your shoulders. Squat down, then drive up and press them overhead in one smooth move.' }
+].map(t => ({ ...t, plan: 'dumbbell' }));
+
+quests.push(...dumbbellQuests);
+
+const PLANS = {
+  body: {
+    name: 'Bodyweight',
+    desc: 'No equipment. Push-ups, squats, planks and more.',
+    icon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="6" r="3"/><path d="M16 10v9m0 0-5 9m5-9 5 9M8 14h16"/></svg>'
+  },
+  dumbbell: {
+    name: 'Dumbbell',
+    desc: 'Needs a pair of dumbbells. Presses, rows, curls and more. Pick a weight you can lift with good form for every rep.',
+    icon: '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="2" y="11" width="4" height="10" rx="1"/><rect x="6.5" y="8" width="4.5" height="16" rx="1"/><rect x="21" y="8" width="4.5" height="16" rx="1"/><rect x="26" y="11" width="4" height="10" rx="1"/><rect x="11" y="14.5" width="10" height="3"/></svg>'
+  }
+};
+
+function questPlan(t) {
+  return t.plan || 'body';
+}
+
+/* ---------- BODY STATS HELPERS ---------- */
+const GENDERS = { male: 'Male', female: 'Female', other: 'Other' };
+const MIN_KG = 25, MAX_KG = 300, MIN_CM = 100, MAX_CM = 250;
+
+// Weeks run Monday to Sunday. Day 0 (1 Jan 1970) was a Thursday.
+function weekOf(d) { return Math.floor((d + 3) / 7); }
+function weekStart(w) { return w * 7 - 3; }
+
+function fmtDay(d, opts = { month: 'short', day: 'numeric' }) {
+  return new Date(d * 86400000).toLocaleDateString(undefined, { ...opts, timeZone: 'UTC' });
+}
+
+function weekRange(w) {
+  return `${fmtDay(weekStart(w))} – ${fmtDay(weekStart(w) + 6)}`;
+}
+
+function kg1(n) {
+  return (Math.round(n * 10) / 10).toFixed(1);
+}
+
+function signedKg(n) {
+  if (n == null) return '–';
+  const r = Math.round(n * 10) / 10;
+  return r === 0 ? '±0.0 kg' : `${r > 0 ? '+' : '−'}${kg1(Math.abs(r))} kg`;
+}
+
+function bodyReady(p) {
+  return Boolean(p.body.gender && p.body.height > 0 && p.weights.length);
+}
+
+function bmiInfo(heightCm, weightKg) {
+  const m2 = (heightCm / 100) ** 2;
+  const bmi = weightKg / m2;
+  const cat = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Healthy range' : bmi < 30 ? 'Overweight' : 'Obese range';
+  return { bmi, cat, low: 18.5 * m2, high: 24.9 * m2 };
+}
+
+// Devine formula: the one figure here that uses gender
+function idealWeight(gender, heightCm) {
+  const inchesOver5ft = Math.max(0, heightCm / 2.54 - 60);
+  if (gender === 'male') return 50 + 2.3 * inchesOver5ft;
+  if (gender === 'female') return 45.5 + 2.3 * inchesOver5ft;
+  return null;
+}
+
+function weekSummary(p, w) {
+  const start = weekStart(w);
+  let trained = 0, clears = 0, gates = 0, xp = 0;
+  for (let d = start; d < start + 7; d++) {
+    const h = p.history[d];
+    if (!h) continue;
+    if (h.clears > 0) trained++;
+    clears += h.clears || 0;
+    if (h.gate) gates++;
+    xp += h.xp || 0;
+  }
+  const inWeek = p.weights.filter(x => weekOf(x.d) === w);
+  const before = p.weights.filter(x => weekOf(x.d) < w).at(-1);
+  const avg = inWeek.length ? inWeek.reduce((s, x) => s + x.kg, 0) / inWeek.length : null;
+  const end = inWeek.length ? inWeek.at(-1).kg : null;
+  let change = null;
+  if (end != null && before) change = end - before.kg;
+  else if (inWeek.length > 1) change = end - inWeek[0].kg;
+  return { w, trained, clears, gates, xp, weighIns: inWeek.length, avg, end, change };
+}
+
+// Average weight for each week that has weigh-ins, oldest first
+function weeklySeries(p, lastWeek, count = 12) {
+  const out = [];
+  for (let w = lastWeek - count + 1; w <= lastWeek; w++) {
+    const inWeek = p.weights.filter(x => weekOf(x.d) === w);
+    if (inWeek.length) out.push({ w, kg: inWeek.reduce((s, x) => s + x.kg, 0) / inWeek.length, n: inWeek.length });
+  }
+  return out;
+}
+
+// At the start of a new week, freeze a report for every finished week since the last one
+function catchUpReports(p) {
+  if (!bodyReady(p)) return;
+  const cur = weekOf(day());
+  if (p.lastReportWeek >= cur - 1) return;
+  const from = Math.max(p.lastReportWeek + 1, p.body.since, cur - 12);
+  for (let w = from; w < cur; w++) {
+    const s = weekSummary(p, w);
+    if ((s.weighIns || s.trained) && !p.reports.some(r => r.w === w)) p.reports.push(s);
+  }
+  p.reports.sort((a, b) => a.w - b.w);
+  if (p.reports.length > 104) p.reports = p.reports.slice(-104);
+  p.lastReportWeek = cur - 1;
+  save();
+}
 
 const TITLES = [
   { id: 'awakened', name: 'Awakened', hint: 'Clear your first quest', test: p => p.questsTotal >= 1 || p.xp > 0 },
@@ -1173,7 +1707,7 @@ const TITLES = [
   { id: 'gate', name: 'Gate Breaker', hint: 'Seal 3 Daily Gates', test: p => p.gatesTotal >= 3 },
   { id: 'balanced', name: 'Balanced Build', hint: 'Reach Lv. 2 in all 7 body parts', test: p => parts.every(pt => partLevel(p, pt) >= 2) },
   { id: 'iron', name: 'Iron Will', hint: 'Reach a 7-day streak', test: p => p.best >= 7 },
-  { id: 'monarch', name: 'Shadow Monarch', hint: 'Reach Rank S', test: p => p.xp >= 3600 }
+  { id: 'monarch', name: 'Shadow Monarch', hint: `Reach Rank S (Hunter Lv.${rankLevel(S_STEP)})`, test: p => rankStep(p.xp) >= S_STEP }
 ];
 
 let db = {};
@@ -1207,8 +1741,19 @@ function ensureProfile(p) {
   if (!p.history || typeof p.history !== 'object') p.history = {};
   if (typeof p.gatesTotal !== 'number') p.gatesTotal = p.gateCleared ? 1 : 0;
   if (typeof p.questsTotal !== 'number') p.questsTotal = p.xp > 0 ? 1 : 0;
+  if (!Object.hasOwn(PLANS, p.plan)) p.plan = 'body';
+  if (typeof p.planDay !== 'number') p.planDay = 0;
+  if (!p.body || typeof p.body !== 'object') p.body = {};
+  if (!Object.hasOwn(GENDERS, p.body.gender)) p.body.gender = '';
+  if (!(p.body.height > 0)) p.body.height = 0;
+  if (typeof p.body.since !== 'number') p.body.since = 0;
+  if (!Array.isArray(p.weights)) p.weights = [];
+  p.weights = p.weights.filter(x => x && Number.isFinite(x.d) && Number.isFinite(x.kg));
+  if (!Array.isArray(p.reports)) p.reports = [];
+  if (typeof p.lastReportWeek !== 'number') p.lastReportWeek = -1;
+  if (typeof p.reportSeen !== 'number') p.reportSeen = -1;
   const themeObj = THEMES.find(t => t.id === p.theme);
-  if (!themeObj || p.xp < themeObj.minXp) {
+  if (!themeObj || !themeUnlocked(p.xp, themeObj)) {
     p.theme = highestUnlockedTheme(p.xp).id;
   }
 }
@@ -1291,25 +1836,26 @@ function questXp(p, t) {
 }
 
 function rankInfo(xp) {
-  if (xp >= 3600) {
-    const stars = Math.floor((xp - 3600) / STAR_STEP);
-    const into = (xp - 3600) % STAR_STEP;
-    return {
-      tier: stars > 0 ? 'S★' : 'S',
-      badge: stars > 0 ? `S${stars}` : 'S',
-      rankName: stars > 0 ? `S ★${stars}` : 'S',
-      pct: (into / STAR_STEP) * 100,
-      promo: `${STAR_STEP - into} XP to S ★${stars + 1} Awakening. Lifetime XP never resets.`
-    };
-  }
-  const r = ranks.filter(x => xp >= x[1]).at(-1);
-  const next = ranks[ranks.indexOf(r) + 1];
+  xp = cleanXp(xp);
+  const lv = levelInfo(xp);
+  const step = rankStep(xp);
+  const stars = Math.max(0, step - S_STEP);
+  const fromLv = rankLevel(step);
+  const nextLv = rankLevel(step + 1);
+  const levelsLeft = nextLv - lv.level;
+  const nextName = step + 1 > S_STEP ? `S ★${step + 1 - S_STEP} Awakening` : `${stepName(step + 1)} rank`;
+  const xpLeft = xpForLevel(nextLv) - xp;
   return {
-    tier: r[0],
-    badge: r[0],
-    rankName: r[0],
-    pct: ((xp - r[1]) / (next[1] - r[1])) * 100,
-    promo: `${next[1] - xp} XP to ${next[0]} rank. Lifetime XP never resets.`
+    step,
+    level: lv.level,
+    lv,
+    tier: stars > 0 ? 'S★' : RANK_NAMES[step],
+    badge: stars > 0 ? `S${stars}` : RANK_NAMES[step],
+    rankName: stepName(step),
+    nextLv,
+    // Progress across the levels of this rank band (partial level counts too)
+    pct: ((lv.level - fromLv + lv.into / lv.cost) / (nextLv - fromLv)) * 100,
+    promo: `Reach Hunter Lv.${nextLv} for ${nextName}: ${levelsLeft} level${levelsLeft === 1 ? '' : 's'} to go (${xpLeft} XP). Each rank needs more levels than the last.`
   };
 }
 
@@ -1337,7 +1883,7 @@ function rollover(p) {
   p.trained = false;
   p.gateCleared = false;
   for (const k of Object.keys(p.history)) {
-    if (Number(k) < d - 30) delete p.history[k];
+    if (Number(k) < d - 120) delete p.history[k];
   }
   save();
 }
@@ -1364,13 +1910,58 @@ function beep(double = false) {
   } catch {}
 }
 
-/* ---------- RENDER ---------- */
+// Show only the current page's sections, and mark it in the nav
+function showPage() {
+  PAGE = pageFromHash();
+  GATED = PAGE === 'quests' || PAGE === 'stats';
+  const loggedIn = Boolean(who && db[who]);
+  for (const sec of document.querySelectorAll('main > [data-view]')) {
+    const view = sec.dataset.view;
+    sec.classList.toggle('view-off', view === 'locked' ? !GATED || loggedIn : view !== PAGE);
+  }
+  if (LOCKED_TEXT[PAGE]) {
+    $('lockedTitle').textContent = LOCKED_TEXT[PAGE][0];
+    $('lockedText').textContent = LOCKED_TEXT[PAGE][1];
+  }
+  for (const a of document.querySelectorAll('[data-nav]')) {
+    if (a.dataset.nav === PAGE) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+  document.title = PAGES[PAGE];
+}
+
+function goTo(page) {
+  const hash = page === 'home' ? '#/' : `#/${page}`;
+  if (location.hash === hash) {
+    render();
+    window.scrollTo(0, 0);
+  } else {
+    location.hash = hash; // the hashchange listener shows the page
+  }
+}
+
+window.addEventListener('hashchange', () => {
+  const oldLink = location.hash === '#dossier' ? 'dossier' : '';
+  render();
+  if (GATED && !who && storageOK && !auth.open) openAuth(false);
+  if (oldLink) $(oldLink).scrollIntoView({ block: 'start' });
+  else window.scrollTo(0, 0);
+});
+
+/* ---------- RENDER ----------
+   Shared parts (header, rank badge, weekly report) are drawn on every page;
+   each page then draws only its own section. */
 function render() {
   const p = who && db[who];
+  showPage();
+  $('locked').hidden = Boolean(p);
   $('daily').hidden = !p;
+  $('bodyStats').hidden = !p;
   $('rankHud').hidden = !p;
   $('account').textContent = p ? 'Log out' : 'Hunter login';
-  $('join').textContent = p ? 'Open quest board ↓' : 'Create my hunter ↗';
+  $('join').textContent = p ? 'Open quest board →' : 'Create my hunter ↗';
+  $('heroLink').textContent = p ? 'View my stats' : 'How it works';
+  $('heroLink').href = p ? '#/stats' : '#/guide';
   $('signal').textContent = p ? 'Guild link active • ' + p.name : 'Hunter recruitment • 001';
   $('intro').textContent = p
     ? 'Your training record is loaded. Pick today\'s focus raid and train at your pace.'
@@ -1386,129 +1977,162 @@ function render() {
     // Corner Rank HUD
     $('hudEmblem').innerHTML = emblemSvg;
     $('hudRank').textContent = `RANK ${ri.rankName}`;
-    $('hudXp').textContent = `${p.xp} XP`;
-    $('hudBar').style.width = ri.pct + '%';
+    $('hudXp').textContent = `LV.${ri.level}`;
+    $('hudBar').style.width = ri.lv.pct + '%';
+    $('rankHud').title = `Hunter Lv.${ri.level} · ${ri.lv.toNext} XP to Lv.${ri.level + 1} · Rank ${stepName(ri.step + 1)} at Lv.${ri.nextLv}`;
 
-    // Dossier header
-    $('hunter').textContent = p.name;
-    $('hunterTitle').textContent = unlocked.length ? unlocked.at(-1).name : 'Initiate Hunter';
-    $('badge').innerHTML = emblemSvg;
-    $('today').textContent = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-    $('promotion').textContent = ri.promo;
-    $('rankbar').style.width = ri.pct + '%';
+    // Quest board + dossier (Quest board page only)
+    if (PAGE === 'quests') {
+      // Dossier header
+      $('hunter').textContent = p.name;
+      $('hunterTitle').textContent = unlocked.length ? unlocked.at(-1).name : 'Initiate Hunter';
+      $('badge').innerHTML = emblemSvg;
+      $('today').textContent = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      $('promotion').textContent = ri.promo;
+      $('rankbar').style.width = ri.pct + '%';
+      $('levelLine').textContent = `Hunter Lv.${ri.level}`;
+      $('levelXp').textContent = `${ri.lv.into} / ${ri.lv.cost} XP to Lv.${ri.level + 1}`;
+      $('levelbar').style.width = ri.lv.pct + '%';
 
-    // Rank-unlocked Themes
-    $('themeList').innerHTML = THEMES.map(t => {
-      const open = p.xp >= t.minXp;
-      const active = p.theme === t.id;
-      return `<button class="theme-chip ${open ? 'unlocked' : ''} ${active ? 'active' : ''}" data-theme-id="${t.id}" ${open ? '' : 'disabled'} title="${open ? `Equip ${t.name}` : `Reach Rank ${t.reqRank} (${t.minXp} XP) to unlock`}">
-        <span class="dot" style="background:${t.dot}"></span>
-        ${open ? t.name : `🔒 ${t.name} (${t.reqRank})`}
-      </button>`;
-    }).join('');
+      // Rank-unlocked Themes
+      $('themeList').innerHTML = THEMES.map(t => {
+        const open = themeUnlocked(p.xp, t);
+        const active = p.theme === t.id;
+        return `<button class="theme-chip ${open ? 'unlocked' : ''} ${active ? 'active' : ''}" data-theme-id="${t.id}" ${open ? '' : 'disabled'} title="${open ? `Equip ${t.name}` : `Reach Rank ${t.reqRank} (Hunter Lv.${themeLevel(t)}) to unlock`}">
+          <span class="dot" style="background:${t.dot}"></span>
+          ${open ? t.name : `🔒 ${t.name} (${t.reqRank} · Lv.${themeLevel(t)})`}
+        </button>`;
+      }).join('');
 
-    $('metrics').innerHTML = [
-      ['Lifetime XP', p.xp],
-      ['Training streak', p.streak + ' days'],
-      ['Recovery hearts', `<span class="hearts" aria-label="${p.hearts} of three hearts">${'♥'.repeat(p.hearts) + '♡'.repeat(3 - p.hearts)}</span>`],
-      ['Best streak', p.best + ' days']
-    ].map(([a, b]) => `<div class="panel"><span class="label">${a}</span><strong>${b}</strong></div>`).join('');
+      $('metrics').innerHTML = [
+        ['Hunter level', `Lv.${ri.level} <span class="label" style="font:500 12px 'DM Sans',sans-serif">${p.xp} XP</span>`],
+        ['Training streak', p.streak + ' days'],
+        ['Recovery hearts', `<span class="hearts" aria-label="${p.hearts} of three hearts">${'♥'.repeat(p.hearts) + '♡'.repeat(3 - p.hearts)}</span>`],
+        ['Best streak', p.best + ' days']
+      ].map(([a, b]) => `<div class="panel"><span class="label">${a}</span><strong>${b}</strong></div>`).join('');
 
-    const focusKey = [...p.focus].sort().join(',');
-    $('presets').innerHTML = presets.map(pr => {
-      const active = [...pr.parts].sort().join(',') === focusKey;
-      return `<button class="preset ${active ? 'active' : ''}" data-preset="${pr.id}">
-        <strong>${pr.name}</strong>
-        <span>${pr.parts.join(' + ')}</span>
-      </button>`;
-    }).join('');
+      const focusKey = [...p.focus].sort().join(',');
+      $('presets').innerHTML = presets.map(pr => {
+        const active = [...pr.parts].sort().join(',') === focusKey;
+        return `<button class="preset ${active ? 'active' : ''}" data-preset="${pr.id}">
+          <strong>${pr.name}</strong>
+          <span>${pr.parts.join(' + ')}</span>
+        </button>`;
+      }).join('');
 
-    $('customParts').innerHTML = parts.map(pt => {
-      const active = p.focus.includes(pt);
-      const rec = isRecovering(p, pt);
-      return `<button class="chip" data-chip="${pt}" aria-pressed="${active}">
-        ${pt}${rec ? '<span class="rec">REC</span>' : ''}
-      </button>`;
-    }).join('');
+      $('customParts').innerHTML = parts.map(pt => {
+        const active = p.focus.includes(pt);
+        const rec = isRecovering(p, pt);
+        return `<button class="chip" data-chip="${pt}" aria-pressed="${active}">
+          ${pt}${rec ? '<span class="rec">REC</span>' : ''}
+        </button>`;
+      }).join('');
 
-    const activeQuests = quests
-      .map((t, idx) => ({ ...t, idx }))
-      .filter(t => p.focus.includes(t.part));
+      // Until a workout type is chosen today, the panel shows only the chooser
+      const chosen = p.planDay === day();
+      $('planChooser').hidden = chosen;
+      $('raidBody').hidden = !chosen;
+      $('clears').hidden = !chosen;
+      if (!chosen) $('planOpts').innerHTML = planOptionsHtml(p);
 
-    const focusClears = activeQuests.filter(t => isCleared(p, t)).length;
-    $('clears').textContent = `${focusClears} / ${activeQuests.length} cleared`;
+      $('planSwitch').innerHTML = Object.entries(PLANS).map(([id, pl]) =>
+        `<button class="chip" data-plan-switch="${id}" aria-pressed="${p.plan === id}">${pl.icon}${pl.name}</button>`
+      ).join('');
 
-    const gateEl = $('gate');
-    if (p.gateCleared) {
-      gateEl.className = 'gate done';
-      gateEl.innerHTML = `<span><b>DAILY GATE SEALED ✓</b> · +${GATE_BONUS} XP bonus claimed</span><span>${focusClears} / ${GATE_GOAL}</span>`;
-    } else {
-      gateEl.className = 'gate';
-      gateEl.innerHTML = `<span><b>Daily Gate:</b> Clear ${GATE_GOAL} focus quests for <b>+${GATE_BONUS} XP</b></span><span>${Math.min(focusClears, GATE_GOAL)} / ${GATE_GOAL}</span>`;
-    }
+      const activeQuests = quests
+        .map((t, idx) => ({ ...t, idx }))
+        .filter(t => p.focus.includes(t.part) && questPlan(t) === p.plan);
 
-    $('tasks').innerHTML = p.focus.map(pt => {
-      const rec = isRecovering(p, pt);
-      const lv = partLevel(p, pt);
-      const tier = overloadTier(p, pt);
-      const statusHtml = rec
-        ? '<span class="pill rec">RECOVERING</span>'
-        : '<span class="pill fresh">RESTED +20% XP</span>';
-      const scaleHtml = tier > 0 ? `<span class="pill scale">LV.${lv} SCALED</span>` : '';
+      const planClears = activeQuests.filter(t => isCleared(p, t)).length;
+      $('clears').textContent = `${planClears} / ${activeQuests.length} cleared`;
+      // The Daily Gate counts focus quests cleared today on either plan
+      const focusClears = quests.filter(t => p.focus.includes(t.part) && isCleared(p, t)).length;
 
-      const rows = activeQuests.filter(t => t.part === pt).map(t => {
-        const goal = questGoal(p, t);
-        const done = isCleared(p, t);
-        const v = done ? goal : Math.min(goal, p.progress[t.id] || 0);
-        const xpVal = questXp(p, t);
-        return `<div class="task">
-          <div>
-            <b>${t.name}<span class="lv ${t.level}">${t.level.toUpperCase()}</span></b>
-            <span class="label">${v} / ${goal} ${t.unit} · +${xpVal} XP</span>
-            <div class="track"><i style="width:${100 * v / goal}%"></i></div>
-          </div>
-          <button class="btn ghost" data-task="${t.idx}" ${done ? 'disabled' : ''}>${done ? 'Cleared ✓' : 'Train ↗'}</button>
+      const gateEl = $('gate');
+      if (p.gateCleared) {
+        gateEl.className = 'gate done';
+        gateEl.innerHTML = `<span><b>DAILY GATE SEALED ✓</b> · +${GATE_BONUS} XP bonus claimed</span><span>${focusClears} / ${GATE_GOAL}</span>`;
+      } else {
+        gateEl.className = 'gate';
+        gateEl.innerHTML = `<span><b>Daily Gate:</b> Clear ${GATE_GOAL} focus quests for <b>+${GATE_BONUS} XP</b></span><span>${Math.min(focusClears, GATE_GOAL)} / ${GATE_GOAL}</span>`;
+      }
+
+      $('tasks').innerHTML = p.focus.map(pt => {
+        const rec = isRecovering(p, pt);
+        const lv = partLevel(p, pt);
+        const tier = overloadTier(p, pt);
+        const statusHtml = rec
+          ? '<span class="pill rec">RECOVERING</span>'
+          : '<span class="pill fresh">RESTED +20% XP</span>';
+        const scaleHtml = tier > 0 ? `<span class="pill scale">LV.${lv} SCALED</span>` : '';
+
+        const rows = activeQuests.filter(t => t.part === pt).map(t => {
+          const goal = questGoal(p, t);
+          const done = isCleared(p, t);
+          const v = done ? goal : Math.min(goal, p.progress[t.id] || 0);
+          const xpVal = questXp(p, t);
+          return `<div class="task">
+            <div>
+              <b>${t.name}<span class="lv ${t.level}">${t.level.toUpperCase()}</span></b>
+              <span class="label">${v} / ${goal} ${t.unit} · +${xpVal} XP</span>
+              <div class="track"><i style="width:${100 * v / goal}%"></i></div>
+            </div>
+            <button class="btn ghost" data-task="${t.idx}" ${done ? 'disabled' : ''}>${done ? 'Cleared ✓' : 'Train ↗'}</button>
+          </div>`;
+        }).join('');
+        return `<div class="partgroup"><div class="parthead"><span>${pt}${scaleHtml}</span>${statusHtml}</div>${rows}</div>`;
+      }).join('');
+
+      const todayNum = day();
+      const cells = [];
+      for (let i = 13; i >= 0; i--) {
+        const dNum = todayNum - i;
+        const entry = p.history[dNum];
+        const dt = new Date(dNum * 86400000).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+        const cls = ['cell'];
+        let status = 'Rest day';
+        if (entry && entry.gate) { cls.push('gate'); status = 'Daily Gate sealed'; }
+        else if (entry && entry.clears > 0) { cls.push('hit'); status = `${entry.clears} quest${entry.clears === 1 ? '' : 's'} cleared`; }
+        if (i === 0) cls.push('today');
+        cells.push(`<div class="${cls.join(' ')}" title="${dt} · ${status}"></div>`);
+      }
+      $('strip').innerHTML = cells.join('');
+
+      $('stats').innerHTML = parts.map(pt => {
+        const pxp = p.partXp[pt] || 0;
+        const lv = partLevel(p, pt);
+        const pct = pxp % 100;
+        return `<div class="stat">
+          <div class="stathead"><span>${pt}</span><strong>LV.${lv}</strong></div>
+          <div class="track"><i style="width:${pct}%"></i></div>
         </div>`;
       }).join('');
-      return `<div class="partgroup"><div class="parthead"><span>${pt}${scaleHtml}</span>${statusHtml}</div>${rows}</div>`;
-    }).join('');
 
-    const todayNum = day();
-    const cells = [];
-    for (let i = 13; i >= 0; i--) {
-      const dNum = todayNum - i;
-      const entry = p.history[dNum];
-      const dt = new Date(dNum * 86400000).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
-      const cls = ['cell'];
-      let status = 'Rest day';
-      if (entry && entry.gate) { cls.push('gate'); status = 'Daily Gate sealed'; }
-      else if (entry && entry.clears > 0) { cls.push('hit'); status = `${entry.clears} quest${entry.clears === 1 ? '' : 's'} cleared`; }
-      if (i === 0) cls.push('today');
-      cells.push(`<div class="${cls.join(' ')}" title="${dt} · ${status}"></div>`);
+      const unlockedIds = new Set(unlocked.map(t => t.id));
+      $('titles').innerHTML = TITLES.map(t => {
+        const on = unlockedIds.has(t.id);
+        return `<span class="tbadge ${on ? 'on' : ''}" title="${t.hint}">${on ? '★ ' : ''}${t.name}</span>`;
+      }).join('');
+
+      $('notes').innerHTML = p.notes.map(n => `<li>${esc(n)}</li>`).join('');
     }
-    $('strip').innerHTML = cells.join('');
 
-    $('stats').innerHTML = parts.map(pt => {
-      const pxp = p.partXp[pt] || 0;
-      const lv = partLevel(p, pt);
-      const pct = pxp % 100;
-      return `<div class="stat">
-        <div class="stathead"><span>${pt}</span><strong>LV.${lv}</strong></div>
-        <div class="track"><i style="width:${pct}%"></i></div>
-      </div>`;
-    }).join('');
+    catchUpReports(p);
+    $('statsDot').hidden = bodyReady(p) && p.weights.some(x => weekOf(x.d) === weekOf(day()));
+    if (PAGE === 'stats') renderStats(p);
 
-    const unlockedIds = new Set(unlocked.map(t => t.id));
-    $('titles').innerHTML = TITLES.map(t => {
-      const on = unlockedIds.has(t.id);
-      return `<span class="tbadge ${on ? 'on' : ''}" title="${t.hint}">${on ? '★ ' : ''}${t.name}</span>`;
-    }).join('');
-
-    $('notes').innerHTML = p.notes.map(n => `<li>${esc(n)}</li>`).join('');
+    // A finished week's report pops up once, on whichever page the hunter opens first
+    maybeShowWeeklyReport(p);
   } else {
     applyTheme('jade');
+    $('statsDot').hidden = true;
+    if (reportBox.open) reportBox.close();
   }
 
+  if (PAGE === 'rankings') renderRankings();
+}
+
+function renderRankings() {
   const players = Object.entries(db).sort((a, b) => b[1].xp - a[1].xp || a[1].name.localeCompare(b[1].name));
   let place = 0;
   $('leaders').innerHTML = players.map(([id, h], i) => {
@@ -1519,9 +2143,10 @@ function render() {
       <td>${String(place).padStart(2, '0')}</td>
       <td>${esc(h.name)}${id === who ? ' · You' : ''}</td>
       <td><span class="rank-cell"><span class="emblem">${rankEmblem(ri.tier, ri.badge)}</span>${ri.rankName}</span></td>
+      <td>${ri.level}</td>
       <td>${h.xp}</td>
     </tr>`;
-  }).join('') || '<tr><td colspan="4">The guild is empty. Create the first hunter to claim a place.</td></tr>';
+  }).join('') || '<tr><td colspan="5">The guild is empty. Create the first hunter to claim a place.</td></tr>';
 }
 
 /* ---------- THEME EQUIP (ONLY UNLOCKED) & HUD ---------- */
@@ -1531,7 +2156,7 @@ $('themeList').onclick = e => {
   syncFromStorage();
   const p = db[who];
   const t = THEMES.find(x => x.id === b.dataset.themeId);
-  if (!t || p.xp < t.minXp) return;
+  if (!t || !themeUnlocked(p.xp, t)) return;
   p.theme = t.id;
   save();
   render();
@@ -1539,7 +2164,8 @@ $('themeList').onclick = e => {
 };
 
 $('rankHud').onclick = () => {
-  $('dossier').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (PAGE === 'quests') $('dossier').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  else location.hash = '#dossier'; // opens the Quest board at the dossier
 };
 
 /* ---------- FOCUS SELECTION ---------- */
@@ -1598,10 +2224,18 @@ $('account').onclick = () => {
   who = '';
   sessionStorage.removeItem(SESSION);
   render();
+  window.scrollTo(0, 0);
   tell('Logged out. Your hunter record stays on this device.');
 };
-$('join').onclick = () => (who ? $('daily').scrollIntoView() : openAuth(true));
-$('navQuest').onclick = e => { if (!who) { e.preventDefault(); openAuth(false); } };
+$('join').onclick = () => {
+  if (who) goTo('quests');
+  else openAuth(true);
+};
+// "Hunter login" / "Create my hunter" buttons on pages that need a login
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-auth]');
+  if (b) openAuth(b.dataset.auth === 'create');
+});
 $('menu').onclick = () => { $('menu').setAttribute('aria-expanded', $('nav').classList.toggle('open')); };
 $('nav').onclick = () => { $('nav').classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false'); };
 
@@ -1637,7 +2271,7 @@ $('form').onsubmit = async e => {
         progress: {}, cleared: {}, trained: false, notes: ['Joined the guild.'],
         focus: ['Chest', 'Arms'], lastTrained: {}, partXp: {},
         gateCleared: false, history: {}, gatesTotal: 0, questsTotal: 0,
-        theme: 'jade'
+        theme: 'jade', plan: 'body', planDay: 0
       };
       if (!save()) { delete db[id]; return fail('Could not save your hunter.'); }
     } else if (!db[id] || await hash(pass, db[id].salt) !== db[id].pass) {
@@ -1646,9 +2280,17 @@ $('form').onsubmit = async e => {
     who = id;
     ensureProfile(db[who]);
     try { sessionStorage.setItem(SESSION, who); } catch {}
+    const welcome = (creating ? 'Hunter created. Welcome, ' : 'Welcome, ') + db[who].name + '.';
     auth.close();
+    // New hunters (and logins from Base camp) go to the quest board; other pages stay put
+    if (!GATED && (creating || PAGE === 'home')) {
+      goTo('quests');
+      tell(welcome);
+      return;
+    }
     render();
-    tell('Welcome, ' + db[who].name + '.');
+    window.scrollTo(0, 0);
+    tell(welcome);
   } catch (err) {
     console.error(err);
     fail('Something went wrong. Reload and try again.');
@@ -1722,9 +2364,9 @@ function showQuest() {
   const timed = stepSeconds(t) > 0;
 
   $('clock').classList.toggle('rest', restMode);
-  $('focusMode').textContent = restMode
+  $('focusMode').textContent = (questPlan(t) === 'dumbbell' ? 'Dumbbell · ' : '') + (restMode
     ? `Rest timer · ${REST_SEC} sec`
-    : (timed ? `Countdown · ${t.step} ${t.unit}` : 'Focus session');
+    : (timed ? `Countdown · ${t.step} ${t.unit}` : 'Focus session'));
   $('focusTitle').textContent = t.name;
   $('tip').textContent = t.tip;
   $('focusProgress').textContent = `${v} / ${goal} ${t.unit}`;
@@ -1747,6 +2389,7 @@ function logStep() {
   const v = p.progress[t.id] || 0;
   if (!isCleared(p, t) && v < goal) {
     const oldRank = rankInfo(p.xp).rankName;
+    const oldLevel = hunterLevel(p.xp);
     const oldTopTheme = highestUnlockedTheme(p.xp).id;
     const oldTitles = new Set(earnedTitles(p).map(x => x.id));
     const oldPartLv = partLevel(p, t.part);
@@ -1763,8 +2406,9 @@ function logStep() {
       note(p, `${t.name} cleared: +${gained} XP.`);
 
       const dKey = day();
-      if (!p.history[dKey]) p.history[dKey] = { clears: 0, gate: false };
+      if (!p.history[dKey]) p.history[dKey] = { clears: 0, gate: false, xp: 0 };
       p.history[dKey].clears++;
+      p.history[dKey].xp = (p.history[dKey].xp || 0) + gained;
 
       if (!p.trained) {
         p.trained = true;
@@ -1786,8 +2430,15 @@ function logStep() {
         p.gatesTotal++;
         p.xp += GATE_BONUS;
         p.history[dKey].gate = true;
+        p.history[dKey].xp = (p.history[dKey].xp || 0) + GATE_BONUS;
         note(p, `Daily Gate sealed: +${GATE_BONUS} XP bonus!`);
         toastMsg = `Daily Gate Sealed! +${GATE_BONUS} XP bonus!`;
+      }
+
+      const newLevel = hunterLevel(p.xp);
+      if (newLevel > oldLevel) {
+        note(p, `Hunter level up: Lv.${newLevel}!`);
+        toastMsg = `Level up! You are now Hunter Lv.${newLevel}.`;
       }
 
       const newTitles = earnedTitles(p).filter(x => !oldTitles.has(x.id));
@@ -1825,6 +2476,7 @@ $('tasks').onclick = e => {
   if (!b) return;
   syncFromStorage();
   rollover(db[who]);
+  if (db[who].planDay !== day()) return; // workout type not chosen yet today
   q = +b.dataset.task;
   stopTimer();
   restMode = false;
@@ -1873,6 +2525,397 @@ $('undoBtn').onclick = () => {
 focusBox.addEventListener('close', () => {
   stopTimer();
   restMode = false;
+});
+
+/* ---------- WORKOUT CHOOSER (BODYWEIGHT / DUMBBELL) ----------
+   Shown inside "Today's focus raid" until the hunter picks a workout for the day;
+   the quests appear once they choose. */
+function planOptionsHtml(p) {
+  const isNew = !p.planDay; // never chosen before
+  return Object.entries(PLANS).map(([id, pl]) => {
+    const count = quests.filter(t => questPlan(t) === id).length;
+    const last = !isNew && p.plan === id;
+    return `<button class="planopt ${last ? 'active' : ''}" data-plan="${id}">
+      <span class="planicon">${pl.icon}</span>
+      <span>
+        <strong>${pl.name}${last ? '<span class="pill fresh">LAST USED</span>' : ''}</strong>
+        <small>${pl.desc}</small>
+        <small>${count} quests across all 7 body parts</small>
+      </span>
+    </button>`;
+  }).join('');
+}
+
+function setPlan(id) {
+  syncFromStorage();
+  const p = who && db[who];
+  if (!p || !Object.hasOwn(PLANS, id)) return;
+  p.plan = id;
+  p.planDay = day();
+  save();
+  render();
+  tell(`${PLANS[id].name} plan selected. Quests updated.`);
+}
+
+$('planOpts').onclick = e => {
+  const b = e.target.closest('[data-plan]');
+  if (!b) return;
+  setPlan(b.dataset.plan);
+};
+
+$('planSwitch').onclick = e => {
+  const b = e.target.closest('[data-plan-switch]');
+  if (b) setPlan(b.dataset.planSwitch);
+};
+
+/* ---------- WEIGHT CHART ----------
+   One series: 2px line, 8px dots with a 2px surface ring, 10% area wash,
+   hairline grid, end label, crosshair + tooltip on hover and keyboard focus.
+   Every value is also in the table view, so the tooltip never gates data. */
+function drawWeightChart(el, points, opts = {}) {
+  el.onpointermove = el.onpointerleave = el.onkeydown = el.onfocus = el.onblur = null;
+  el.removeAttribute('tabindex');
+  el.removeAttribute('role');
+  el.removeAttribute('aria-label');
+  if (!points.length) {
+    el.innerHTML = `<div class="empty">${esc(opts.empty || 'No weigh-ins yet. Log your weight to start your trend.')}</div>`;
+    return;
+  }
+
+  const W = Math.max(280, Math.round(el.clientWidth || 520));
+  const H = opts.height || 220;
+  const pad = { l: 42, r: 72, t: 24, b: 30 };
+  const pw = W - pad.l - pad.r;
+  const ph = H - pad.t - pad.b;
+  const w0 = points[0].w;
+  const w1 = points.at(-1).w;
+  const xAt = w => (w1 === w0 ? pad.l + pw / 2 : pad.l + ((w - w0) / (w1 - w0)) * pw);
+
+  const vals = points.map(pt => pt.kg);
+  let lo = Math.min(...vals);
+  let hi = Math.max(...vals);
+  const span = Math.max(hi - lo, 2);
+  lo -= span * 0.3;
+  hi += span * 0.3;
+  const step = [0.5, 1, 2, 5, 10, 20, 50].find(s => (hi - lo) / s <= 5) || 100;
+  lo = Math.floor(lo / step) * step;
+  hi = Math.ceil(hi / step) * step;
+  const yAt = v => pad.t + ((hi - v) / (hi - lo)) * ph;
+  const pts = points.map(pt => ({ ...pt, x: xAt(pt.w), y: yAt(pt.kg) }));
+  const f = n => n.toFixed(1);
+
+  let s = `<text x="${pad.l - 8}" y="${pad.t - 10}" text-anchor="end" fill="var(--muted)" font-size="11">kg</text>`;
+  for (let v = lo; v <= hi + 1e-9; v += step) {
+    const y = yAt(v);
+    s += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${f(y)}" y2="${f(y)}" stroke="var(--line)" stroke-width="1"/>`;
+    s += `<text x="${pad.l - 8}" y="${f(y + 4)}" text-anchor="end" fill="var(--muted)" font-size="11">${v.toFixed(step < 1 ? 1 : 0)}</text>`;
+  }
+  const n = pts.length;
+  const labelIdx = [...new Set(n <= 4 ? pts.map((_, i) => i) : [0, Math.round((n - 1) / 3), Math.round((2 * (n - 1)) / 3), n - 1])];
+  for (const i of labelIdx) {
+    s += `<text x="${f(pts[i].x)}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="11">${esc(fmtDay(weekStart(pts[i].w)))}</text>`;
+  }
+  if (n > 1) {
+    const line = pts.map((pt, i) => `${i ? 'L' : 'M'}${f(pt.x)} ${f(pt.y)}`).join(' ');
+    s += `<path d="${line} L${f(pts.at(-1).x)} ${pad.t + ph} L${f(pts[0].x)} ${pad.t + ph} Z" fill="var(--accent)" opacity=".1"/>`;
+    s += `<path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  s += `<line class="cross" y1="${pad.t}" y2="${pad.t + ph}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>`;
+  for (const pt of pts) {
+    const big = pt.w === opts.highlight;
+    s += `<circle cx="${f(pt.x)}" cy="${f(pt.y)}" r="${big ? 6 : 4}" fill="var(--accent)" stroke="${opts.ring || 'var(--card2)'}" stroke-width="2"/>`;
+  }
+  const last = pts.at(-1);
+  s += `<text x="${f(last.x + 11)}" y="${f(last.y + 4)}" fill="#eef4f2" font-size="13" font-weight="700">${kg1(last.kg)} kg</text>`;
+
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${s}</svg><div class="charttip" hidden></div>`;
+  const svg = el.firstChild;
+  const tip = el.querySelector('.charttip');
+  const cross = svg.querySelector('.cross');
+  el.tabIndex = 0;
+  el.setAttribute('role', 'group');
+  el.setAttribute('aria-label', 'Weekly weight chart. Use the left and right arrow keys to read each week.');
+
+  let cur = -1;
+  const show = i => {
+    cur = i;
+    const pt = pts[i];
+    cross.setAttribute('x1', pt.x);
+    cross.setAttribute('x2', pt.x);
+    cross.setAttribute('visibility', 'visible');
+    const value = document.createElement('strong');
+    value.textContent = `${kg1(pt.kg)} kg`;
+    const week = document.createElement('div');
+    const key = document.createElement('i');
+    week.append(key, `Week of ${fmtDay(weekStart(pt.w))}`);
+    const extra = document.createElement('div');
+    extra.textContent = `${pt.n} weigh-in${pt.n === 1 ? '' : 's'}${i ? ` · ${signedKg(pt.kg - pts[i - 1].kg)} vs last` : ''}`;
+    tip.replaceChildren(value, week, extra);
+    const scale = svg.getBoundingClientRect().width / W || 1;
+    tip.style.left = `${Math.min(Math.max(pt.x * scale, 85), W * scale - 85)}px`;
+    tip.style.top = `${pt.y * scale}px`;
+    tip.style.transform = pt.y * scale < 75 ? 'translate(-50%, 14px)' : '';
+    tip.hidden = false;
+  };
+  const hide = () => {
+    cur = -1;
+    tip.hidden = true;
+    cross.setAttribute('visibility', 'hidden');
+  };
+  el.onpointermove = e => {
+    const r = svg.getBoundingClientRect();
+    const x = (e.clientX - r.left) * (W / r.width);
+    let best = 0;
+    pts.forEach((pt, i) => { if (Math.abs(pt.x - x) < Math.abs(pts[best].x - x)) best = i; });
+    if (best !== cur) show(best);
+  };
+  el.onpointerleave = hide;
+  el.onfocus = () => show(n - 1);
+  el.onblur = hide;
+  el.onkeydown = e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(Math.max(0, cur - 1)); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(Math.min(n - 1, cur + 1)); }
+    if (e.key === 'Escape') hide();
+  };
+}
+
+/* ---------- STATS SECTION ---------- */
+function statTiles(s, withAvg = false) {
+  const tiles = [
+    ['Weight change', signedKg(s.change)],
+    ['Days trained', `${s.trained} / 7`],
+    ['Quests cleared', s.clears],
+    ['XP earned', `+${s.xp}`],
+    ['Gates sealed', s.gates]
+  ];
+  if (withAvg) tiles.unshift(['Avg weight', s.avg != null ? `${kg1(s.avg)} kg` : '–']);
+  return tiles.map(([a, b]) => `<div><span class="label">${a}</span><strong>${esc(b)}</strong></div>`).join('');
+}
+
+function drawMainChart(p) {
+  drawWeightChart($('weightChart'), weeklySeries(p, weekOf(day())));
+}
+
+function renderStats(p) {
+  const cur = weekOf(day());
+  const ready = bodyReady(p);
+  const thisWeek = p.weights.filter(x => weekOf(x.d) === cur);
+  const nextReport = fmtDay(weekStart(cur + 1), { weekday: 'short', month: 'short', day: 'numeric' });
+
+  $('weekLabel').textContent = `This week: ${weekRange(cur)}`;
+  $('statsDot').hidden = ready && thisWeek.length > 0;
+  $('bodySetup').hidden = ready;
+  $('bodyView').hidden = !ready;
+  document.querySelector('.genderpick').hidden = Boolean(p.body.gender);
+
+  if (ready) {
+    const latest = p.weights.at(-1);
+    const b = bmiInfo(p.body.height, latest.kg);
+    const ideal = idealWeight(p.body.gender, p.body.height);
+    const facts = [
+      ['Gender', GENDERS[p.body.gender], '🔒 Saved permanently'],
+      ['Height', `${+p.body.height.toFixed(1)} cm`, 'You can update this below'],
+      ['Current weight', `${kg1(latest.kg)} kg`, `Logged ${fmtDay(latest.d)}`],
+      ['BMI', b.bmi.toFixed(1), b.cat],
+      ['Healthy weight', `${Math.round(b.low)}–${Math.round(b.high)} kg`, 'BMI 18.5–24.9 at your height']
+    ];
+    if (ideal) facts.push(['Ideal weight', `${kg1(ideal)} kg`, `Devine formula, ${GENDERS[p.body.gender].toLowerCase()}`]);
+    $('bodyFacts').innerHTML = facts.map(([a, v, c]) =>
+      `<div class="fact"><span class="label">${a}</span><strong>${esc(v)}</strong><small>${esc(c)}</small></div>`
+    ).join('');
+    if (document.activeElement !== $('heightEdit')) $('heightEdit').value = p.body.height;
+  }
+
+  $('weighForm').hidden = !ready;
+  if (!ready) {
+    $('weighStatus').textContent = 'Save your body profile first. Then log your weight once a week.';
+  } else if (thisWeek.length) {
+    const w = thisWeek.at(-1);
+    $('weighStatus').textContent = `✓ Weighed in this week: ${kg1(w.kg)} kg on ${fmtDay(w.d, { weekday: 'short', month: 'short', day: 'numeric' })}. This week's report arrives on ${nextReport}.`;
+  } else {
+    $('weighStatus').textContent = `Weigh-in due this week. Weigh yourself at the same time of day each week for a fair comparison. This week's report arrives on ${nextReport}.`;
+  }
+  $('weekNow').innerHTML = statTiles(weekSummary(p, cur));
+
+  const series = weeklySeries(p, cur);
+  drawMainChart(p);
+  $('trendDelta').textContent = series.length > 1
+    ? `${signedKg(series.at(-1).kg - series[0].kg)} since ${fmtDay(weekStart(series[0].w))}`
+    : '';
+  $('weightTable').innerHTML = series.slice().reverse().map((pt, i, arr) => {
+    const prev = arr[i + 1];
+    return `<tr><td>${esc(weekRange(pt.w))}</td><td>${kg1(pt.kg)} kg</td><td>${prev ? signedKg(pt.kg - prev.kg) : '–'}</td><td>${pt.n}</td></tr>`;
+  }).join('') || '<tr><td colspan="4">No weigh-ins yet.</td></tr>';
+
+  $('reportList').innerHTML = p.reports.length
+    ? `<div style="overflow-x:auto"><table class="reports">
+        <thead><tr><th>WEEK OF</th><th>WEIGHT</th><th>CHANGE</th><th>DAYS</th><th class="wideonly">QUESTS</th><th>XP</th><th></th></tr></thead>
+        <tbody>${p.reports.slice().reverse().map(r => `<tr>
+          <td title="${esc(weekRange(r.w))}">${esc(fmtDay(weekStart(r.w)))}</td>
+          <td>${r.end != null ? kg1(r.end) + ' kg' : '–'}</td>
+          <td>${signedKg(r.change)}</td>
+          <td>${r.trained}/7</td>
+          <td class="wideonly">${r.clears}</td>
+          <td>+${r.xp}</td>
+          <td><button class="btn ghost sm" data-report="${r.w}">View</button></td>
+        </tr>`).join('')}</tbody>
+      </table></div>`
+    : `<p class="empty">${ready ? `Your first weekly report arrives on ${esc(nextReport)}.` : 'Set up your body profile to start getting weekly reports.'}</p>`;
+}
+
+function reportSentence(r) {
+  let weight;
+  if (r.change == null) weight = r.weighIns ? `You logged ${kg1(r.end)} kg.` : 'No weigh-in this week, so there is no weight change to show.';
+  else if (Math.abs(r.change) < 0.05) weight = `Your weight held steady at ${kg1(r.end)} kg.`;
+  else weight = `Your weight went ${r.change < 0 ? 'down' : 'up'} ${kg1(Math.abs(r.change))} kg to ${kg1(r.end)} kg.`;
+  const training = r.trained
+    ? `You trained ${r.trained} of 7 days, cleared ${r.clears} quest${r.clears === 1 ? '' : 's'} and earned ${r.xp} XP.`
+    : 'No training was logged this week. A fresh week starts now.';
+  return `${weight} ${training}`;
+}
+
+function showReport(w, auto = false) {
+  const p = who && db[who];
+  const r = p && p.reports.find(x => x.w === w);
+  if (!r) return;
+  const cur = weekOf(day());
+  $('reportEy').textContent = auto ? 'Week complete · new report' : 'Weekly report';
+  $('reportTitle').textContent = `Week ${r.w - p.body.since + 1} report`;
+  $('reportRange').textContent = weekRange(r.w);
+  $('reportNote').textContent = reportSentence(r);
+  $('reportStats').innerHTML = statTiles(r, true);
+  $('reportWeigh').hidden = r.w !== cur - 1 || p.weights.some(x => weekOf(x.d) === cur);
+  $('reportWeighError').textContent = '';
+  reportBox.dataset.week = r.w;
+  if (!reportBox.open) reportBox.showModal();
+  drawWeightChart($('reportChart'), weeklySeries(p, r.w, 8), {
+    highlight: r.w, ring: 'var(--card1)', height: 190, empty: 'No weigh-ins were logged in the last 8 weeks.'
+  });
+}
+
+// The end-of-week report pops up once, before the daily plan picker
+function maybeShowWeeklyReport(p) {
+  if (reportBox.open) return true;
+  const last = p.reports.at(-1);
+  if (!last || last.w <= p.reportSeen || auth.open || focusBox.open) return false;
+  showReport(last.w, true);
+  return true;
+}
+
+reportBox.addEventListener('close', () => {
+  syncFromStorage();
+  const p = who && db[who];
+  const w = Number(reportBox.dataset.week);
+  if (p && w > p.reportSeen) {
+    p.reportSeen = w;
+    save();
+  }
+  render();
+});
+$('closeReport').onclick = () => reportBox.close();
+
+$('reportList').onclick = e => {
+  const b = e.target.closest('[data-report]');
+  if (b) showReport(Number(b.dataset.report));
+};
+
+function readNum(input) {
+  return parseFloat(String(input.value).replace(',', '.'));
+}
+
+function addWeight(p, value) {
+  const d = day();
+  const v = Math.round(value * 10) / 10;
+  const existing = p.weights.find(x => x.d === d);
+  if (existing) existing.kg = v;
+  else p.weights.push({ d, kg: v });
+  p.weights.sort((a, b) => a.d - b.d);
+  if (p.weights.length > 400) p.weights = p.weights.slice(-400);
+  return v;
+}
+
+function logWeightFrom(input, errEl) {
+  syncFromStorage();
+  const p = who && db[who];
+  if (!p) return false;
+  const v = readNum(input);
+  if (!(v >= MIN_KG && v <= MAX_KG)) {
+    errEl.textContent = `Enter a weight between ${MIN_KG} and ${MAX_KG} kg.`;
+    return false;
+  }
+  errEl.textContent = '';
+  const saved = addWeight(p, v);
+  note(p, `Weigh-in logged: ${kg1(saved)} kg.`);
+  save();
+  input.value = '';
+  render();
+  tell(`Weight logged: ${kg1(saved)} kg`);
+  return true;
+}
+
+$('weighForm').onsubmit = e => {
+  e.preventDefault();
+  logWeightFrom($('weighInput'), $('weighError'));
+};
+
+$('reportWeigh').onsubmit = e => {
+  e.preventDefault();
+  if (logWeightFrom($('reportWeighInput'), $('reportWeighError'))) $('reportWeigh').hidden = true;
+};
+
+$('bodyForm').onsubmit = e => {
+  e.preventDefault();
+  syncFromStorage();
+  const p = who && db[who];
+  if (!p) return;
+  const fail = m => { $('bodyError').textContent = m; };
+  const picked = e.target.querySelector('input[name=gender]:checked');
+  const gender = p.body.gender || (picked ? picked.value : '');
+  const h = readNum($('heightInput'));
+  const w = readNum($('startWeight'));
+  if (!Object.hasOwn(GENDERS, gender)) return fail('Choose your gender.');
+  if (!(h >= MIN_CM && h <= MAX_CM)) return fail(`Enter a height between ${MIN_CM} and ${MAX_CM} cm.`);
+  if (!(w >= MIN_KG && w <= MAX_KG)) return fail(`Enter a weight between ${MIN_KG} and ${MAX_KG} kg.`);
+  fail('');
+  if (!p.body.gender) p.body.gender = gender; // set once, never asked again
+  p.body.height = Math.round(h * 10) / 10;
+  if (!p.body.since) {
+    p.body.since = weekOf(day());
+    p.lastReportWeek = p.body.since - 1;
+  }
+  addWeight(p, w);
+  note(p, 'Body profile saved.');
+  save();
+  render();
+  tell('Body profile saved. Weigh in once a week to build your trend.');
+};
+
+$('heightForm').onsubmit = e => {
+  e.preventDefault();
+  syncFromStorage();
+  const p = who && db[who];
+  if (!p) return;
+  const h = readNum($('heightEdit'));
+  if (!(h >= MIN_CM && h <= MAX_CM)) {
+    $('heightError').textContent = `Enter a height between ${MIN_CM} and ${MAX_CM} cm.`;
+    return;
+  }
+  $('heightError').textContent = '';
+  p.body.height = Math.round(h * 10) / 10;
+  save();
+  render();
+  tell(`Height updated: ${p.body.height} cm`);
+};
+
+let chartRaf = 0;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(chartRaf);
+  chartRaf = requestAnimationFrame(() => {
+    const p = who && db[who];
+    if (!p) return;
+    if (PAGE === 'stats') drawMainChart(p);
+    if (reportBox.open) showReport(Number(reportBox.dataset.week));
+  });
 });
 
 /* ---------- 3D SCENE TILT ---------- */
@@ -1926,7 +2969,15 @@ window.addEventListener('storage', e => {
   }
 });
 
+/* ---------- START ---------- */
+$('rankLadder').textContent = rankLadderText();
 render();
+
+// Quest board and Stats need a hunter: ask to log in straight away
+if (GATED && !who && storageOK) openAuth(false);
+
+// The rank badge link (#dossier) opens the Quest board at the dossier
+if (location.hash === '#dossier') $('dossier').scrollIntoView({ block: 'start' });
 </script>
 </body>
 </html>
