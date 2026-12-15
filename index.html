@@ -1,0 +1,1932 @@
+<!doctype html>
+<html lang="en" data-theme="jade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" id="metaTheme" content="#090d13">
+<title>ARISE • Hunter Fitness</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root,
+[data-theme="jade"] {
+  color-scheme: dark;
+  --head: 'Barlow Condensed', sans-serif;
+  --bg: #090d13;
+  --bg-glow: #142934;
+  --card1: #16212a;
+  --card2: #10161f;
+  --surface: #0e161f;
+  --line: #293440;
+  --accent: #84f5c2;
+  --accent-hi: #d2ffe7;
+  --accent-ink: #12291f;
+  --accent-soft: #122320;
+  --accent-border: #2b5446;
+  --bar-bg: #a4f1cc;
+  --bar-ink: #112a22;
+  --muted: #a2afbc;
+  --gold: #f2ca84;
+  --pink: #ff98a6;
+  --hit: #2c8a68;
+  --scene-glow: #27594e;
+  --scene-bg1: #11202a;
+  --scene-bg2: #0e1921;
+  --scene-bg3: #182b2b;
+  --scene-border: #37504e;
+  --cape1: #92cbb5;
+  --cape2: #325a58;
+  --cape3: #101f2d;
+  --steel1: #192d3d;
+  --steel2: #6faaa2;
+  --steel3: #243747;
+  --armor-dark: #182e37;
+  --armor-mid: #273e49;
+  --armor-hi: #76a99c;
+  --ring-glow: #7affe95c;
+}
+
+[data-theme="system"] {
+  --bg: #050a12;
+  --bg-glow: #0c2c4a;
+  --card1: #0e1a2b;
+  --card2: #09121f;
+  --surface: #070f1a;
+  --line: #1e334a;
+  --accent: #38e8ff;
+  --accent-hi: #ccf7ff;
+  --accent-ink: #041d26;
+  --accent-soft: #0c2638;
+  --accent-border: #23617a;
+  --bar-bg: #7eeeff;
+  --bar-ink: #05202b;
+  --muted: #93afc4;
+  --gold: #fde047;
+  --pink: #ff7b9c;
+  --hit: #0891b2;
+  --scene-glow: #114b6b;
+  --scene-bg1: #0a1b2e;
+  --scene-bg2: #071321;
+  --scene-bg3: #0d273b;
+  --scene-border: #245373;
+  --cape1: #67e8f9;
+  --cape2: #1c4e6b;
+  --cape3: #081524;
+  --steel1: #11263b;
+  --steel2: #5b96b8;
+  --steel3: #19324a;
+  --armor-dark: #0e2033;
+  --armor-mid: #1d3952;
+  --armor-hi: #55a9c9;
+  --ring-glow: #38e8ff66;
+}
+
+[data-theme="red"] {
+  --bg: #0c0809;
+  --bg-glow: #3b121b;
+  --card1: #1b1114;
+  --card2: #120b0d;
+  --surface: #0f090b;
+  --line: #3b242a;
+  --accent: #ff5c77;
+  --accent-hi: #ffd1d9;
+  --accent-ink: #24080e;
+  --accent-soft: #2e131a;
+  --accent-border: #782b3b;
+  --bar-bg: #ff8fa3;
+  --bar-ink: #2b0910;
+  --muted: #b89ea4;
+  --gold: #facc15;
+  --pink: #fb923c;
+  --hit: #e11d48;
+  --scene-glow: #6e1c2c;
+  --scene-bg1: #210e13;
+  --scene-bg2: #14090c;
+  --scene-bg3: #2b1218;
+  --scene-border: #5e2734;
+  --cape1: #ff758f;
+  --cape2: #66202f;
+  --cape3: #1a0a0e;
+  --steel1: #2b161b;
+  --steel2: #9e6370;
+  --steel3: #361d23;
+  --armor-dark: #241116;
+  --armor-mid: #3d2128;
+  --armor-hi: #b5596b;
+  --ring-glow: #ff5c7766;
+}
+
+[data-theme="gold"] {
+  --bg: #09090b;
+  --bg-glow: #2e2412;
+  --card1: #161518;
+  --card2: #100f12;
+  --surface: #0c0c0f;
+  --line: #2e2b27;
+  --accent: #e5c17b;
+  --accent-hi: #fff1cf;
+  --accent-ink: #1f1708;
+  --accent-soft: #241e13;
+  --accent-border: #66522d;
+  --bar-bg: #edd198;
+  --bar-ink: #211807;
+  --muted: #aba69d;
+  --gold: #fbbf24;
+  --pink: #f87171;
+  --hit: #b48a3e;
+  --scene-glow: #57431f;
+  --scene-bg1: #1c1914;
+  --scene-bg2: #12110e;
+  --scene-bg3: #241f15;
+  --scene-border: #52452c;
+  --cape1: #e5c17b;
+  --cape2: #594726;
+  --cape3: #14120e;
+  --steel1: #24211c;
+  --steel2: #998c74;
+  --steel3: #2e2a23;
+  --armor-dark: #1c1a16;
+  --armor-mid: #332f26;
+  --armor-hi: #ad9461;
+  --ring-glow: #e5c17b66;
+}
+
+[data-theme="shadow"] {
+  --bg: #07060d;
+  --bg-glow: #221442;
+  --card1: #131122;
+  --card2: #0c0b16;
+  --surface: #0a0914;
+  --line: #292442;
+  --accent: #a78bfa;
+  --accent-hi: #ddd6fe;
+  --accent-ink: #120c24;
+  --accent-soft: #1b1633;
+  --accent-border: #4e3d85;
+  --bar-bg: #c4b5fd;
+  --bar-ink: #170f2e;
+  --muted: #9f9ab8;
+  --gold: #f5c87a;
+  --pink: #fb7185;
+  --hit: #7c3aed;
+  --scene-glow: #42277a;
+  --scene-bg1: #120e24;
+  --scene-bg2: #0b0a18;
+  --scene-bg3: #1b1433;
+  --scene-border: #3c2f66;
+  --cape1: #a78bfa;
+  --cape2: #3b2a6e;
+  --cape3: #0f0c1d;
+  --steel1: #1b1830;
+  --steel2: #7c72a8;
+  --steel3: #221f38;
+  --armor-dark: #171329;
+  --armor-mid: #282342;
+  --armor-hi: #806cc2;
+  --ring-glow: #a78bfa66;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 85% 0%, var(--bg-glow) 0, transparent 48%), var(--bg);
+  color: #eef4f2;
+  font: 15px/1.55 'DM Sans', sans-serif;
+  min-height: 100vh;
+  transition: background .35s ease;
+}
+button, input, select { font: inherit; }
+button, a, select { touch-action: manipulation; }
+button, select { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+[hidden] { display: none !important; }
+
+.wrap { width: min(1180px, 92%); margin: auto; }
+.bar {
+  background: var(--bar-bg);
+  color: var(--bar-ink);
+  text-align: center;
+  font: 700 12px/26px var(--head);
+  letter-spacing: 2px;
+}
+
+header, footer, .row, .nav, .brand, .actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header {
+  height: 76px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  gap: 10px;
+  font: 800 31px var(--head);
+  letter-spacing: 2px;
+}
+.brand svg { width: 28px; height: 38px; }
+.nav { gap: 22px; font-size: 13px; color: #c6d1d8; }
+.nav a:hover, footer a:hover { color: var(--accent); }
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 42px;
+  padding: 9px 17px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+  background: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn.sm { min-height: 34px; padding: 6px 12px; font-size: 12px; }
+.ghost { background: var(--card1); color: #e8eff2; border-color: var(--line); }
+.ghost:hover { border-color: var(--accent); }
+.menu { display: none; }
+button:disabled { opacity: .55; cursor: default; }
+
+/* Floating Corner Rank HUD */
+.rank-hud {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--accent-border);
+  background: linear-gradient(135deg, var(--card1), var(--card2));
+  box-shadow: 0 10px 28px #00000080, 0 0 18px var(--ring-glow);
+  color: #eef4f2;
+  text-align: left;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.rank-hud:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.rank-hud .emblem { width: 40px; height: 40px; flex-shrink: 0; }
+.rank-hud-meta { display: grid; gap: 2px; min-width: 78px; }
+.rank-hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.rank-hud-label {
+  font: 700 16px/1 var(--head);
+  letter-spacing: 1.2px;
+  color: var(--accent-hi);
+}
+.rank-hud-xp {
+  font: 600 11px/1 var(--head);
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.rank-hud .track { margin-top: 3px; height: 4px; }
+
+/* Rank Emblem SVG styling */
+.emblem { display: inline-grid; place-items: center; }
+.emblem svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 6px var(--ring-glow)); }
+.dossier-emblem { width: 58px; height: 58px; flex-shrink: 0; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 0 38px;
+}
+.ey {
+  font: 600 12px var(--head);
+  letter-spacing: 2.3px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.ey:before {
+  content: '';
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  vertical-align: middle;
+  margin-right: 9px;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--head); line-height: .97; }
+h1 {
+  font-size: clamp(59px, 7.4vw, 110px);
+  letter-spacing: -2px;
+  margin: 20px 0;
+  text-transform: uppercase;
+}
+h1 em { color: var(--accent); font-style: normal; }
+h2 { font-size: clamp(34px, 4vw, 52px); text-transform: uppercase; }
+h3 { font-size: 26px; }
+p, .sub { color: var(--muted); }
+.lede { max-width: 44ch; margin-bottom: 22px; }
+.actions { flex-wrap: wrap; gap: 9px; }
+.proof { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.38;
+  background: radial-gradient(ellipse at 50% 70%, var(--scene-glow), transparent 52%),
+              linear-gradient(150deg, var(--scene-bg1), var(--scene-bg2) 52%, var(--scene-bg3));
+  border: 1px solid var(--scene-border);
+  border-radius: 18px;
+  perspective: 700px;
+}
+.scene:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 4px, #00000018 5px);
+}
+.scene svg.art {
+  width: 100%;
+  height: 100%;
+  transform: rotateY(var(--tilt, 0deg));
+  transition: transform .22s ease-out;
+}
+.plate, .serial {
+  position: absolute;
+  font: 600 10px var(--head);
+  letter-spacing: 2px;
+  color: var(--accent-hi);
+  opacity: .85;
+}
+.plate { left: 16px; top: 14px; }
+.serial { right: 16px; bottom: 13px; }
+.orbit {
+  position: absolute;
+  left: 26%;
+  top: 73%;
+  width: 48%;
+  height: 16%;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 22px var(--ring-glow);
+  animation: breathe 4s ease-in-out infinite;
+}
+@keyframes breathe { 50% { opacity: .4; transform: scale(.94); } }
+
+#cape stop:nth-child(1) { stop-color: var(--cape1); }
+#cape stop:nth-child(2) { stop-color: var(--cape2); }
+#cape stop:nth-child(3) { stop-color: var(--cape3); }
+#steel stop:nth-child(1) { stop-color: var(--steel1); }
+#steel stop:nth-child(2) { stop-color: var(--steel2); }
+#steel stop:nth-child(3) { stop-color: var(--steel3); }
+.svg-grid { stroke: var(--accent); opacity: .1; }
+.svg-ring { stroke: var(--accent); opacity: .3; }
+.svg-glow { fill: var(--accent-hi); }
+.svg-dark { fill: var(--armor-dark); }
+.svg-mid { fill: var(--armor-mid); }
+.svg-hi { fill: var(--armor-hi); }
+.svg-deep { fill: var(--bg); }
+
+.band, .panel, dialog {
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--card1), var(--card2));
+  border-radius: 12px;
+}
+.band {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 38px;
+}
+.tile { padding: 22px; }
+.tile + .tile { border-left: 1px solid var(--line); }
+.num { font: 600 13px var(--head); color: var(--gold); letter-spacing: 2px; }
+.tile h3 { margin: 9px 0; }
+.tile p, .panel p { font-size: 13px; }
+
+.sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px;
+  margin: 28px 0 17px;
+}
+.sectionhead .ey { margin-bottom: 10px; }
+.panel { padding: 22px; }
+.grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; }
+.metricgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+.metricgrid .panel { padding: 15px; }
+.metricgrid strong { display: block; font: 600 32px var(--head); }
+.label { color: var(--muted); font-size: 12px; }
+.hearts { color: var(--pink); letter-spacing: 2px; }
+
+.focusbox {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 14px 0;
+}
+.presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.preset {
+  text-align: left;
+  background: var(--card1);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #eef4f2;
+}
+.preset:hover { border-color: var(--accent); }
+.preset.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.preset strong {
+  display: block;
+  font: 700 16px var(--head);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.preset span { font-size: 11px; color: var(--muted); }
+
+.customparts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.chip {
+  background: var(--card1);
+  color: #dde6ea;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chip[aria-pressed=true] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.chip .rec {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #4d3f1f;
+  color: var(--gold);
+}
+.chip[aria-pressed=true] .rec {
+  background: var(--accent-ink);
+  color: var(--gold);
+}
+
+.gate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0 6px;
+  font-size: 13px;
+}
+.gate.done {
+  border-color: var(--accent);
+  color: var(--accent-hi);
+}
+.gate b { color: var(--accent); }
+
+.partgroup { margin-top: 14px; }
+.parthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--line);
+  font: 700 15px var(--head);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #e6eef2;
+}
+.pill {
+  font: 600 10px var(--head);
+  letter-spacing: 1.2px;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.pill.fresh { background: var(--accent-soft); color: var(--accent-hi); border: 1px solid var(--accent-border); }
+.pill.rec { background: #4d3f1f; color: var(--gold); }
+.pill.scale { background: #1d3247; color: #9fd4ff; margin-left: 6px; }
+
+.task {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+.task:last-child { border: 0; }
+.task b { display: block; }
+.track {
+  height: 5px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+  margin-top: 7px;
+}
+.track i { display: block; height: 100%; background: var(--accent); }
+
+.titletag {
+  font-size: 12px;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+/* Unlocked Theme Badges in Dossier */
+.theme-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.theme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+.theme-chip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.theme-chip.unlocked {
+  color: #eef4f2;
+  border-color: var(--line);
+}
+.theme-chip.unlocked:hover { border-color: var(--accent); }
+.theme-chip.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hi);
+  font-weight: 700;
+}
+.theme-chip:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+.cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.cell.hit {
+  background: var(--hit);
+  border-color: var(--accent);
+}
+.cell.gate {
+  background: var(--gold);
+  border-color: #ffe8b8;
+  box-shadow: 0 0 8px #f2ca8455;
+}
+.cell.today { outline: 2px solid #fff; outline-offset: 1px; }
+.legend {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.stathead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.stathead strong { color: var(--accent); font-family: var(--head); font-size: 14px; letter-spacing: 1px; }
+
+.titles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.tbadge {
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  color: #6b7987;
+  background: var(--surface);
+}
+.tbadge.on {
+  border-color: #6e5930;
+  background: #2b2416;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.log { padding-left: 19px; color: var(--muted); font-size: 13px; }
+.log li { margin: 7px 0; }
+.backup { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 11px 5px; border-bottom: 1px solid var(--line); }
+th { font: 600 13px var(--head); letter-spacing: 1.5px; color: var(--muted); }
+tr.me { color: var(--accent); }
+.rank-cell { display: inline-flex; align-items: center; gap: 7px; }
+.rank-cell .emblem { width: 24px; height: 24px; }
+
+footer {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-top: 38px;
+  padding: 23px 0 84px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+dialog {
+  color: #eff8f3;
+  width: min(440px, 92vw);
+  padding: 25px;
+  background: var(--card1);
+}
+dialog::backdrop { background: #04060cd4; backdrop-filter: blur(5px); }
+.between { justify-content: space-between; }
+.x { color: #fff; background: transparent; border: 0; font-size: 24px; padding: 3px 10px; }
+
+form { display: grid; gap: 13px; margin-top: 18px; }
+label { font-size: 13px; color: #ccd9d6; }
+input {
+  width: 100%;
+  display: block;
+  margin-top: 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: #fff;
+  padding: 10px;
+}
+.link {
+  background: none;
+  color: var(--accent);
+  border: 0;
+  padding: 10px 0;
+  text-decoration: underline;
+}
+.error { color: #ffb2b8; font-size: 13px; }
+.toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent-hi);
+  color: var(--accent-ink);
+  border-radius: 7px;
+  padding: 10px 17px;
+  z-index: 5;
+  max-width: 90vw;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px #00000066;
+}
+.timer { font: 600 56px var(--head); margin: 12px 0; }
+.timer.rest { color: var(--gold); }
+.nav svg, .menu svg { width: 18px; height: 18px; vertical-align: middle; }
+
+.lv {
+  font: 600 11px var(--head);
+  letter-spacing: 1.5px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.lv.Easy { background: #1f4d3b; color: #9bf2c6; }
+.lv.Medium { background: #4d3f1f; color: var(--gold); }
+.lv.Hard { background: #4d2430; color: var(--pink); }
+
+@media (max-width: 750px) {
+  header { height: 60px; position: relative; }
+  .menu { display: inline-flex; padding: 9px; }
+  .btn { min-height: 38px; padding: 8px 12px; }
+  .nav {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 55px;
+    background: var(--card1);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    z-index: 3;
+  }
+  .nav.open { display: grid; }
+  .hero { grid-template-columns: 1fr; padding: 18px 0; gap: 16px; }
+  .scene { height: clamp(140px, 24vh, 225px); aspect-ratio: auto; }
+  .hero h1 { font-size: clamp(45px, 9vw, 65px); margin: 9px 0; }
+  .lede { margin-bottom: 12px; }
+  .proof { margin-top: 6px; }
+  .grid, .band { grid-template-columns: 1fr; }
+  .tile { padding: 16px; }
+  .tile + .tile { border-left: 0; border-top: 1px solid var(--line); }
+  .metricgrid { grid-template-columns: 1fr 1fr; }
+  .sectionhead { align-items: start; }
+  .panel { padding: 16px; }
+  footer { align-items: start; flex-wrap: wrap; }
+  .bar, .ey { font-size: 10px; }
+  .rank-hud { right: 12px; bottom: 12px; padding: 7px 11px 7px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .scene svg.art { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="bar">FIELD SYSTEM ONLINE &nbsp; / &nbsp; SEASON 01: THE AWAKENING</div>
+<div class="wrap">
+  <header>
+    <a href="#home" class="brand" aria-label="Arise home">
+      <svg viewBox="0 0 32 40" aria-hidden="true">
+        <path style="fill:var(--accent)" d="M15 1 30 35 17 29l-4-10-6 15-6 4z"/>
+        <path style="fill:var(--accent-hi)" d="m18 0 14 25-7-3z"/>
+      </svg>ARISE
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#home">Base camp</a>
+      <a href="#daily" id="navQuest">Quest board</a>
+      <a href="#ranking">Rankings</a>
+      <a href="#rules">Field guide</a>
+    </nav>
+    <div class="actions">
+      <button class="btn ghost menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <button class="btn ghost" id="account">Hunter login</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="ey" id="signal">Hunter recruitment • 001</div>
+        <h1 id="headline">Small quests.<br><em>Real strength.</em></h1>
+        <p class="lede" id="intro">Step into the guild. Pick today's focus, clear targeted quests, collect XP, and unlock higher hunter ranks, emblems, and themes.</p>
+        <div class="actions">
+          <button class="btn" id="join">Create my hunter ↗</button>
+          <a href="#rules" class="btn ghost">How it works</a>
+        </div>
+        <div class="proof">No equipment required · Progress saved on this device</div>
+      </div>
+      <div class="scene" id="scene" role="img" aria-label="Faceted armoured hunter standing above a luminous summoning ring">
+        <div class="orbit"></div>
+        <svg class="art" viewBox="0 0 500 360" aria-hidden="true">
+          <defs>
+            <linearGradient id="cape" x2="1" y2="1"><stop/><stop offset=".4"/><stop offset="1"/></linearGradient>
+            <linearGradient id="steel"><stop/><stop offset=".55"/><stop offset="1"/></linearGradient>
+            <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" class="svg-grid"/></pattern>
+          </defs>
+          <rect width="500" height="360" fill="url(#grid)"/>
+          <g fill="none" class="svg-ring">
+            <circle cx="250" cy="154" r="116"/>
+            <circle cx="250" cy="154" r="123" stroke-dasharray="2 10"/>
+            <path d="M54 166h58m276 0h58M250 13v25M90 294l60-37m260 37-60-37"/>
+          </g>
+          <g transform="translate(3 0)">
+            <path d="m226 101-39 26-33 148 57-27 32-93 51 110 49 24-40-158-42-26z" fill="url(#cape)"/>
+            <path d="m192 135-38 140 50-85 13-65zm100 6 51 148-20-122z" class="svg-dark"/>
+            <path d="m222 191-17 52-12 49 24 1 24-54 8-35 13 37 13 48 25 4-8-56-17-45z" fill="url(#steel)"/>
+            <path d="m211 242 24-9-20 58-19-1zm55-6 23 6 10 50-19-6z" class="svg-mid"/>
+            <path d="m194 286-16 12 37 1 3-11zm82 0-1 12 41 3-19-13z" class="svg-deep"/>
+            <path d="m213 118 32-13 37 12 8 29-20 50-42 3-24-54z" fill="url(#steel)"/>
+            <path d="m208 134 37 11 38-18-15 35-23 16-23-16z" class="svg-mid"/>
+            <path d="m218 138 27 7 28-12-27 23z" class="svg-glow"/>
+            <path d="m225 180 22 8 26-10-4 20-43 2z" class="svg-deep"/>
+            <path d="m210 113-25 12-9 26 32 2 16-28zm65 0 28 7 17 25-31 10-22-29z" fill="url(#cape)"/>
+            <path d="m183 151 21 2-12 37-12 25-14-5 7-36zm110 3 21-6 9 33 8 28-15 5-17-34z" fill="url(#steel)"/>
+            <path d="m166 207 16 4-4 19-10 6-9-10zm148 4 16-7 8 19-9 11-12-9z" class="svg-dark"/>
+            <path d="m220 99 3-29 23-21 24 16 7 35-16 23-25-4z" fill="url(#cape)"/>
+            <path d="m226 91 17-22 25 14-5 25-16 10-14-8z" class="svg-deep"/>
+            <path d="m231 90 11 3-1 4-9-3zm16 3 15-6-2 6-12 4z" class="svg-glow"/>
+            <path d="m223 70 23-21-5 21-17 24zm22-15 25 10 7 35-15-17z" class="svg-hi"/>
+          </g>
+          <g class="svg-glow">
+            <path d="m127 126 5-12 4 12-5 13zm246 65 4-10 5 9-5 12z"/>
+            <circle cx="156" cy="73" r="2"/>
+            <circle cx="351" cy="84" r="2"/>
+            <circle cx="111" cy="220" r="2"/>
+          </g>
+        </svg>
+        <span class="plate">FIG. 01 / THE WARDEN</span>
+        <span class="serial">GUILD ARCHIVE ◇ 001</span>
+      </div>
+    </section>
+
+    <section id="daily" hidden>
+      <div class="sectionhead">
+        <div>
+          <div class="ey">Personal training terminal</div>
+          <h2>Quest board</h2>
+        </div>
+        <span class="label" id="today"></span>
+      </div>
+      <div class="metricgrid" id="metrics"></div>
+      <div class="grid">
+        <article class="panel">
+          <div class="row between">
+            <h3>Today's focus raid</h3>
+            <span class="label" id="clears"></span>
+          </div>
+
+          <div class="focusbox">
+            <span class="label">Choose a preset raid or pick 1–2 custom body parts</span>
+            <div class="presets" id="presets"></div>
+            <div class="customparts" id="customParts"></div>
+          </div>
+
+          <div class="gate" id="gate"></div>
+          <div id="tasks"></div>
+          <p style="margin-top:12px">Clear 1 quest to keep your streak. Clear 3 quests in today's focus to seal the Daily Gate (+50 XP). Goals scale up automatically as your body parts level up.</p>
+        </article>
+
+        <article class="panel" id="dossier">
+          <div class="row">
+            <span class="emblem dossier-emblem" id="badge"></span>
+            <div>
+              <div class="ey">Hunter dossier</div>
+              <h3 id="hunter"></h3>
+              <div class="titletag" id="hunterTitle"></div>
+            </div>
+          </div>
+          <p id="promotion" style="margin-top:16px"></p>
+          <div class="track"><i id="rankbar"></i></div>
+
+          <div class="ey" style="margin-top:22px">Rank themes</div>
+          <div class="theme-list" id="themeList"></div>
+
+          <div class="ey" style="margin-top:22px">Last 14 days</div>
+          <div class="strip" id="strip"></div>
+          <div class="legend">
+            <span><i style="background:var(--surface);border:1px solid var(--line)"></i>Rest</span>
+            <span><i style="background:var(--hit)"></i>Trained</span>
+            <span><i style="background:var(--gold)"></i>Gate sealed</span>
+          </div>
+
+          <div class="ey" style="margin-top:22px">Hunter attributes</div>
+          <div class="stats" id="stats"></div>
+
+          <div class="ey" style="margin-top:22px">Titles</div>
+          <div class="titles" id="titles"></div>
+
+          <div class="ey" style="margin-top:22px">Recent field notes</div>
+          <ul class="log" id="notes"></ul>
+
+          <div class="backup">
+            <div class="ey" style="margin-bottom:10px">Device backup</div>
+            <div class="actions">
+              <button class="btn ghost sm" id="exportBtn">Export save</button>
+              <button class="btn ghost sm" id="importBtn">Import save</button>
+              <input type="file" id="importFile" accept="application/json" hidden>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="sectionhead">
+        <div>
+          <div class="ey">Field manual / 01</div>
+          <h2>Play the long game.</h2>
+        </div>
+      </div>
+      <div class="band">
+        <article class="tile">
+          <span class="num">01 / FOCUS RAIDS</span>
+          <h3>Target, don't burn out.</h3>
+          <p>Pick a daily raid (Push, Pull, Legs, Conditioning) or any 1–2 body parts. Clear 3 quests to seal the Daily Gate for +50 bonus XP.</p>
+        </article>
+        <article class="tile">
+          <span class="num">02 / OVERLOAD &amp; RECOVERY</span>
+          <h3>Grow stronger each level.</h3>
+          <p>Rested muscles earn +20% XP. As a body part levels up, quest targets scale up slightly so your workouts grow with you.</p>
+        </article>
+        <article class="tile">
+          <span class="num">03 / RANK UNLOCKS</span>
+          <h3>Earn emblems &amp; themes.</h3>
+          <p>Every rank forges a new Hunter Emblem and unlocks a new armor theme: Jade (E) → System Cyan (D) → Red Gate (C) → Obsidian Gold (B) → Shadow Monarch (A+).</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ranking">
+      <div class="sectionhead">
+        <div>
+          <div class="ey">Guild registry / local</div>
+          <h2>Hunter rankings</h2>
+        </div>
+        <span class="label">Lifetime XP</span>
+      </div>
+      <div class="panel">
+        <p id="rankdesc">Hunters on this device, ordered by total quest XP. Equal scores share a place.</p>
+        <table aria-describedby="rankdesc">
+          <thead><tr><th>PLACE</th><th>HUNTER</th><th>RANK</th><th>XP</th></tr></thead>
+          <tbody id="leaders"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <b>ARISE / HUNTER FITNESS</b>
+    <span>Device-local edition · No cloud sync</span>
+    <a href="#home">Back to base ↑</a>
+  </footer>
+</div>
+
+<button class="rank-hud" id="rankHud" hidden aria-label="View hunter rank dossier">
+  <span class="emblem" id="hudEmblem"></span>
+  <span class="rank-hud-meta">
+    <span class="rank-hud-top">
+      <span class="rank-hud-label" id="hudRank">RANK E</span>
+      <span class="rank-hud-xp" id="hudXp">0 XP</span>
+    </span>
+    <span class="track"><i id="hudBar"></i></span>
+  </span>
+</button>
+
+<dialog id="auth">
+  <div class="row between">
+    <span class="ey">Guild access</span>
+    <button class="x" id="closeAuth" aria-label="Close login">×</button>
+  </div>
+  <h2 id="authTitle">Hunter login</h2>
+  <form id="form">
+    <label>Hunter name
+      <input id="nameInput" required minlength="2" maxlength="20" pattern="[A-Za-z0-9_ -]{2,20}" title="2–20 letters, numbers, spaces, underscores or hyphens" autocomplete="username">
+    </label>
+    <label>Password
+      <input id="pass" required type="password" minlength="8" maxlength="128" autocomplete="current-password">
+    </label>
+    <div class="error" id="error" role="alert"></div>
+    <button class="btn" id="submitAuth">Log in</button>
+  </form>
+  <button class="link" id="switchAuth">New here? Create a hunter</button>
+  <p class="sub" style="font-size:12px">This login separates profiles in this browser. Profiles are not encrypted or synced. Use a unique password. Clearing browser data removes your hunters.</p>
+</dialog>
+
+<dialog id="focus">
+  <div class="row between">
+    <span class="ey" id="focusMode">Focus session</span>
+    <button class="x" id="closeFocus" aria-label="Close focus session">×</button>
+  </div>
+  <h2 id="focusTitle"></h2>
+  <p id="tip"></p>
+  <div class="timer" id="clock">00:00</div>
+  <div class="actions">
+    <button class="btn ghost" id="timeBtn">Start timer</button>
+    <button class="btn ghost" id="restBtn" hidden>Rest 30s</button>
+    <button class="btn" id="logBtn">Log progress</button>
+    <button class="btn ghost" id="undoBtn" hidden>Undo</button>
+  </div>
+  <p id="focusProgress" style="margin-top:12px"></p>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+const auth = $('auth');
+const focusBox = $('focus');
+const KEY = 'arise.guild.v3';
+const SESSION = 'arise.hunter.v3';
+const GATE_GOAL = 3;
+const GATE_BONUS = 50;
+const REST_SEC = 30;
+const STAR_STEP = 1500;
+
+/* ---------- RANK-UNLOCKED THEMES ---------- */
+const THEMES = [
+  { id: 'jade',   name: 'Jade Warden',    reqRank: 'E', minXp: 0,    bg: '#090d13', dot: '#84f5c2' },
+  { id: 'system', name: 'System Cyan',    reqRank: 'D', minXp: 200,  bg: '#050a12', dot: '#38e8ff' },
+  { id: 'red',    name: 'Red Gate',       reqRank: 'C', minXp: 600,  bg: '#0c0809', dot: '#ff5c77' },
+  { id: 'gold',   name: 'Obsidian Gold',  reqRank: 'B', minXp: 1200, bg: '#09090b', dot: '#e5c17b' },
+  { id: 'shadow', name: 'Shadow Monarch', reqRank: 'A', minXp: 2200, bg: '#07060d', dot: '#a78bfa' }
+];
+
+function highestUnlockedTheme(xp) {
+  return THEMES.filter(t => xp >= t.minXp).at(-1) || THEMES[0];
+}
+
+function applyTheme(id) {
+  const t = THEMES.find(x => x.id === id) || THEMES[0];
+  document.documentElement.dataset.theme = t.id;
+  $('metaTheme').content = t.bg;
+}
+
+/* ---------- UNIQUE EMBLEM PER RANK ---------- */
+function rankEmblem(tier, label) {
+  const shapes = {
+    // E: Basic beveled chevron shield
+    E: `<path d="M24 5 40 12v14c0 9-7 15-16 18C15 41 8 35 8 26V12Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
+        <path d="M16 14h16" stroke="var(--accent-hi)" stroke-width="1.4" opacity=".6"/>`,
+    // D: Faceted twin-blade diamond crest
+    D: `<polygon points="24,3 42,18 35,41 24,45 13,41 6,18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
+        <polyline points="11,18 24,9 37,18" fill="none" stroke="var(--accent-hi)" stroke-width="1.6"/>`,
+    // C: Winged hexagonal vanguard crest
+    C: `<path d="M5 17 12 13v20L5 29Zm38 0-7-4v20l7-4Z" fill="var(--accent)" opacity=".45"/>
+        <polygon points="24,4 38,12 38,34 24,44 10,34 10,12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.3"/>
+        <polygon points="24,9 33,14 33,31 24,38 15,31 15,14" fill="none" stroke="var(--accent-hi)" stroke-width="1.1" opacity=".55"/>`,
+    // B: Horned knight kite-shield
+    B: `<path d="M8 7 16 13 24 5 32 13 40 7 38 29 24 45 10 29Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.3"/>
+        <path d="M13 17 24 11 35 17" fill="none" stroke="var(--accent-hi)" stroke-width="1.5"/>
+        <circle cx="24" cy="40" r="2" fill="var(--gold)"/>`,
+    // A: Crowned commander star-shield
+    A: `<path d="M13 10 18 4 24 9 30 4 35 10Z" fill="var(--gold)"/>
+        <path d="M24 10 41 14 38 33 24 45 10 33 7 14Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.4"/>
+        <path d="M24 14 35 17 33 30 24 39 15 30 13 17Z" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity=".75"/>`,
+    // S: Sovereign radiant monarch crest
+    S: `<polygon points="24,2 29,11 40,8 37,19 46,25 37,31 40,41 29,39 24,46 19,39 8,41 11,31 2,25 11,19 8,8 19,11" fill="var(--accent)" opacity=".28"/>
+        <polygon points="24,6 38,14 36,33 24,43 12,33 10,14" fill="var(--accent-soft)" stroke="var(--accent-hi)" stroke-width="2.4"/>
+        <circle cx="24" cy="24" r="14" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 3"/>`,
+    // S★: Awakened Monarch blazing star crest
+    'S★': `<polygon points="24,1 28,9 38,5 36,15 46,19 39,27 44,37 33,38 24,47 15,38 4,37 9,27 2,19 12,15 10,5 20,9" fill="var(--gold)" opacity=".35"/>
+        <polygon points="24,7 38,15 35,34 24,43 13,34 10,15" fill="var(--accent-soft)" stroke="var(--gold)" stroke-width="2.5"/>
+        <polygon points="24,10 26,14 30,14 27,16 28,20 24,18 20,20 21,16 18,14 22,14" fill="var(--gold)"/>`
+  };
+  const yPos = tier === 'S★' ? 34 : 31;
+  const fSize = label.length > 1 ? 15 : 20;
+  return `<svg viewBox="0 0 48 48" aria-hidden="true">${shapes[tier] || shapes.E}<text x="24" y="${yPos}" text-anchor="middle" fill="var(--accent-hi)" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="${fSize}" letter-spacing="0.5">${label}</text></svg>`;
+}
+
+/* ---------- EXERCISES, RAIDS & TITLES ---------- */
+const XP = { Easy: 40, Medium: 60, Hard: 90 };
+const parts = ['Chest', 'Legs', 'Arms', 'Back', 'Core', 'Forearms', 'Cardio'];
+const presets = [
+  { id: 'push', name: 'Push Day', parts: ['Chest', 'Arms'] },
+  { id: 'pull', name: 'Pull Day', parts: ['Back', 'Forearms'] },
+  { id: 'legs', name: 'Leg Day', parts: ['Legs', 'Core'] },
+  { id: 'cond', name: 'Conditioning', parts: ['Core', 'Cardio'] }
+];
+
+const quests = [
+  { id: 'c1', part: 'Chest', name: 'Wall push-ups', level: 'Easy', unit: 'reps', goal: 8, step: 4, tip: 'Palms on a stable wall. Bend your elbows gently, then push back.' },
+  { id: 'c2', part: 'Chest', name: 'Incline push-ups', level: 'Medium', unit: 'reps', goal: 10, step: 5, tip: 'Hands on a sturdy table or sofa edge. Keep your body in one straight line.' },
+  { id: 'c3', part: 'Chest', name: 'Floor push-ups', level: 'Hard', unit: 'reps', goal: 12, step: 4, tip: 'Hands under shoulders, lower your chest to the floor, push up. Drop to your knees if needed.' },
+
+  { id: 'l1', part: 'Legs', name: 'Chair squats', level: 'Easy', unit: 'reps', goal: 10, step: 5, tip: 'Use a stable chair. Sit back slowly, then stand with control.' },
+  { id: 'l2', part: 'Legs', name: 'Bodyweight squats', level: 'Medium', unit: 'reps', goal: 15, step: 5, tip: 'Feet shoulder-width apart. Keep your heels down and chest up.' },
+  { id: 'l3', part: 'Legs', name: 'Split squats', level: 'Hard', unit: 'reps', goal: 12, step: 4, tip: 'One foot forward, one back. Lower your back knee toward the floor. Hold a wall for balance.' },
+
+  { id: 'a1', part: 'Arms', name: 'Arm circles', level: 'Easy', unit: 'reps', goal: 20, step: 10, tip: 'Arms straight out to the sides. Make small circles, then switch direction.' },
+  { id: 'a2', part: 'Arms', name: 'Chair dips', level: 'Medium', unit: 'reps', goal: 10, step: 5, tip: 'Hands on the edge of a stable chair, lower your body by bending your elbows. Keep your back close to the chair.' },
+  { id: 'a3', part: 'Arms', name: 'Diamond push-ups', level: 'Hard', unit: 'reps', goal: 8, step: 4, tip: 'Hands close together under your chest. Go on your knees if needed.' },
+
+  { id: 'b1', part: 'Back', name: 'Bird-dog', level: 'Easy', unit: 'reps', goal: 10, step: 5, tip: 'On hands and knees, stretch one arm and the opposite leg out. Keep your hips level.' },
+  { id: 'b2', part: 'Back', name: 'Prone swimmers', level: 'Medium', unit: 'reps', goal: 12, step: 4, tip: 'Lie on your stomach and lift your chest slightly. Sweep your arms from your sides up over your head.' },
+  { id: 'b3', part: 'Back', name: 'Superman hold', level: 'Hard', unit: 'sec', goal: 30, step: 10, tip: 'Lie on your stomach. Lift your arms, chest and legs a little and hold. Do not strain your neck.' },
+
+  { id: 'k1', part: 'Core', name: 'Dead bug', level: 'Easy', unit: 'reps', goal: 10, step: 5, tip: 'Lie on your back. Lower the opposite arm and leg slowly while your lower back stays on the floor.' },
+  { id: 'k2', part: 'Core', name: 'Plank', level: 'Medium', unit: 'sec', goal: 30, step: 10, tip: 'Forearms on the floor, body in a straight line. Drop to your knees if needed.' },
+  { id: 'k3', part: 'Core', name: 'Lying leg raises', level: 'Hard', unit: 'reps', goal: 12, step: 4, tip: 'Lie on your back, raise straight legs up, lower slowly without touching the floor.' },
+
+  { id: 'f1', part: 'Forearms', name: 'Wrist circles', level: 'Easy', unit: 'reps', goal: 20, step: 10, tip: 'Make loose fists and rotate your wrists slowly in both directions.' },
+  { id: 'f2', part: 'Forearms', name: 'Bottle wrist curls', level: 'Medium', unit: 'reps', goal: 12, step: 4, tip: 'Rest your forearm on your knee holding a water bottle. Curl your wrist up and down slowly.' },
+  { id: 'f3', part: 'Forearms', name: 'Towel wring', level: 'Hard', unit: 'sec', goal: 30, step: 10, tip: 'Twist a rolled towel with both hands as if wringing water out. Switch directions halfway.' },
+
+  { id: 'x1', part: 'Cardio', name: 'Scout walk', level: 'Easy', unit: 'min', goal: 6, step: 2, tip: 'Walk or march in place at a pace that lets you talk.' },
+  { id: 'x2', part: 'Cardio', name: 'Jumping jacks', level: 'Medium', unit: 'reps', goal: 20, step: 10, tip: 'Land softly. Do a step-out version if jumping bothers your knees.' },
+  { id: 'x3', part: 'Cardio', name: 'High knees', level: 'Hard', unit: 'sec', goal: 30, step: 10, tip: 'Run in place, lifting your knees to hip height. Rest if you feel dizzy.' }
+];
+
+const ranks = [['E', 0], ['D', 200], ['C', 600], ['B', 1200], ['A', 2200], ['S', 3600]];
+
+const TITLES = [
+  { id: 'awakened', name: 'Awakened', hint: 'Clear your first quest', test: p => p.questsTotal >= 1 || p.xp > 0 },
+  { id: 'consistent', name: 'Consistent', hint: 'Reach a 3-day streak', test: p => p.best >= 3 },
+  { id: 'gate', name: 'Gate Breaker', hint: 'Seal 3 Daily Gates', test: p => p.gatesTotal >= 3 },
+  { id: 'balanced', name: 'Balanced Build', hint: 'Reach Lv. 2 in all 7 body parts', test: p => parts.every(pt => partLevel(p, pt) >= 2) },
+  { id: 'iron', name: 'Iron Will', hint: 'Reach a 7-day streak', test: p => p.best >= 7 },
+  { id: 'monarch', name: 'Shadow Monarch', hint: 'Reach Rank S', test: p => p.xp >= 3600 }
+];
+
+let db = {};
+let who = '';
+let creating = false;
+let q = 0;
+let elapsed = 0;
+let start = 0;
+let tick = 0;
+let restMode = false;
+let msgTimer;
+let storageOK = true;
+
+function day() {
+  const d = new Date();
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+}
+
+function read() {
+  return JSON.parse(localStorage.getItem(KEY) || '{}');
+}
+
+function ensureProfile(p) {
+  if (!p) return;
+  if (Array.isArray(p.progress) || !p.progress) p.progress = {};
+  if (!p.cleared || typeof p.cleared !== 'object') p.cleared = {};
+  if (!Array.isArray(p.focus) || !p.focus.length) p.focus = ['Chest', 'Arms'];
+  if (!p.lastTrained) p.lastTrained = {};
+  if (!p.partXp) p.partXp = {};
+  if (typeof p.gateCleared !== 'boolean') p.gateCleared = false;
+  if (!p.history || typeof p.history !== 'object') p.history = {};
+  if (typeof p.gatesTotal !== 'number') p.gatesTotal = p.gateCleared ? 1 : 0;
+  if (typeof p.questsTotal !== 'number') p.questsTotal = p.xp > 0 ? 1 : 0;
+  const themeObj = THEMES.find(t => t.id === p.theme);
+  if (!themeObj || p.xp < themeObj.minXp) {
+    p.theme = highestUnlockedTheme(p.xp).id;
+  }
+}
+
+function syncFromStorage() {
+  try {
+    db = read();
+    if (who && !Object.hasOwn(db, who)) who = '';
+    if (who) ensureProfile(db[who]);
+  } catch {
+    storageOK = false;
+  }
+}
+
+try {
+  db = read();
+  who = sessionStorage.getItem(SESSION) || '';
+  if (!Object.hasOwn(db, who)) who = '';
+  if (who) ensureProfile(db[who]);
+} catch {
+  storageOK = false;
+}
+
+function tell(s) {
+  $('toast').textContent = s;
+  $('toast').hidden = false;
+  clearTimeout(msgTimer);
+  msgTimer = setTimeout(() => { $('toast').hidden = true; }, 3500);
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(db));
+    return true;
+  } catch {
+    tell('Storage unavailable. Changes could not be saved.');
+    return false;
+  }
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function note(p, text) {
+  p.notes.unshift(text);
+  p.notes = p.notes.slice(0, 6);
+}
+
+/* ---------- PROGRESSION LOGIC ---------- */
+function partLevel(p, partName) {
+  return 1 + Math.floor(((p.partXp && p.partXp[partName]) || 0) / 100);
+}
+
+function overloadTier(p, partName) {
+  return Math.min(6, Math.floor((partLevel(p, partName) - 1) / 2));
+}
+
+function questGoal(p, t) {
+  const tier = overloadTier(p, t.part);
+  if (t.unit === 'reps') return t.goal + tier * 2;
+  if (t.unit === 'sec') return t.goal + tier * 5;
+  if (t.unit === 'min') return t.goal + tier;
+  return t.goal;
+}
+
+function isCleared(p, t) {
+  return Boolean(p.cleared[t.id]) || (p.progress[t.id] || 0) >= questGoal(p, t);
+}
+
+function isRecovering(p, partName) {
+  return p.lastTrained[partName] === day() - 1;
+}
+
+function questXp(p, t) {
+  const base = XP[t.level];
+  return isRecovering(p, t.part) ? base : Math.round(base * 1.2);
+}
+
+function rankInfo(xp) {
+  if (xp >= 3600) {
+    const stars = Math.floor((xp - 3600) / STAR_STEP);
+    const into = (xp - 3600) % STAR_STEP;
+    return {
+      tier: stars > 0 ? 'S★' : 'S',
+      badge: stars > 0 ? `S${stars}` : 'S',
+      rankName: stars > 0 ? `S ★${stars}` : 'S',
+      pct: (into / STAR_STEP) * 100,
+      promo: `${STAR_STEP - into} XP to S ★${stars + 1} Awakening. Lifetime XP never resets.`
+    };
+  }
+  const r = ranks.filter(x => xp >= x[1]).at(-1);
+  const next = ranks[ranks.indexOf(r) + 1];
+  return {
+    tier: r[0],
+    badge: r[0],
+    rankName: r[0],
+    pct: ((xp - r[1]) / (next[1] - r[1])) * 100,
+    promo: `${next[1] - xp} XP to ${next[0]} rank. Lifetime XP never resets.`
+  };
+}
+
+function earnedTitles(p) {
+  return TITLES.filter(t => t.test(p));
+}
+
+function rollover(p) {
+  ensureProfile(p);
+  const d = day();
+  if (d <= p.day) return;
+  const skipped = d - p.day - (p.trained ? 1 : 0);
+  if (p.streak && skipped) {
+    const cost = Math.min(skipped, p.hearts);
+    p.hearts -= cost;
+    if (cost) note(p, `${cost} recovery heart${cost === 1 ? '' : 's'} used.`);
+    if (skipped > cost) {
+      p.streak = 0;
+      note(p, 'A fresh streak begins with your next clear.');
+    }
+  }
+  p.day = d;
+  p.progress = {};
+  p.cleared = {};
+  p.trained = false;
+  p.gateCleared = false;
+  for (const k of Object.keys(p.history)) {
+    if (Number(k) < d - 30) delete p.history[k];
+  }
+  save();
+}
+
+function beep(double = false) {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const play = offset => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = double ? 780 : 660;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + offset);
+      osc.stop(ctx.currentTime + offset + 0.25);
+    };
+    play(0);
+    if (double) play(0.28);
+  } catch {}
+}
+
+/* ---------- RENDER ---------- */
+function render() {
+  const p = who && db[who];
+  $('daily').hidden = !p;
+  $('rankHud').hidden = !p;
+  $('account').textContent = p ? 'Log out' : 'Hunter login';
+  $('join').textContent = p ? 'Open quest board ↓' : 'Create my hunter ↗';
+  $('signal').textContent = p ? 'Guild link active • ' + p.name : 'Hunter recruitment • 001';
+  $('intro').textContent = p
+    ? 'Your training record is loaded. Pick today\'s focus raid and train at your pace.'
+    : 'Step into the guild. Pick today\'s focus, clear targeted quests, collect XP, and unlock higher hunter ranks, emblems, and themes.';
+
+  if (p) {
+    rollover(p);
+    applyTheme(p.theme);
+    const ri = rankInfo(p.xp);
+    const unlocked = earnedTitles(p);
+    const emblemSvg = rankEmblem(ri.tier, ri.badge);
+
+    // Corner Rank HUD
+    $('hudEmblem').innerHTML = emblemSvg;
+    $('hudRank').textContent = `RANK ${ri.rankName}`;
+    $('hudXp').textContent = `${p.xp} XP`;
+    $('hudBar').style.width = ri.pct + '%';
+
+    // Dossier header
+    $('hunter').textContent = p.name;
+    $('hunterTitle').textContent = unlocked.length ? unlocked.at(-1).name : 'Initiate Hunter';
+    $('badge').innerHTML = emblemSvg;
+    $('today').textContent = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    $('promotion').textContent = ri.promo;
+    $('rankbar').style.width = ri.pct + '%';
+
+    // Rank-unlocked Themes
+    $('themeList').innerHTML = THEMES.map(t => {
+      const open = p.xp >= t.minXp;
+      const active = p.theme === t.id;
+      return `<button class="theme-chip ${open ? 'unlocked' : ''} ${active ? 'active' : ''}" data-theme-id="${t.id}" ${open ? '' : 'disabled'} title="${open ? `Equip ${t.name}` : `Reach Rank ${t.reqRank} (${t.minXp} XP) to unlock`}">
+        <span class="dot" style="background:${t.dot}"></span>
+        ${open ? t.name : `🔒 ${t.name} (${t.reqRank})`}
+      </button>`;
+    }).join('');
+
+    $('metrics').innerHTML = [
+      ['Lifetime XP', p.xp],
+      ['Training streak', p.streak + ' days'],
+      ['Recovery hearts', `<span class="hearts" aria-label="${p.hearts} of three hearts">${'♥'.repeat(p.hearts) + '♡'.repeat(3 - p.hearts)}</span>`],
+      ['Best streak', p.best + ' days']
+    ].map(([a, b]) => `<div class="panel"><span class="label">${a}</span><strong>${b}</strong></div>`).join('');
+
+    const focusKey = [...p.focus].sort().join(',');
+    $('presets').innerHTML = presets.map(pr => {
+      const active = [...pr.parts].sort().join(',') === focusKey;
+      return `<button class="preset ${active ? 'active' : ''}" data-preset="${pr.id}">
+        <strong>${pr.name}</strong>
+        <span>${pr.parts.join(' + ')}</span>
+      </button>`;
+    }).join('');
+
+    $('customParts').innerHTML = parts.map(pt => {
+      const active = p.focus.includes(pt);
+      const rec = isRecovering(p, pt);
+      return `<button class="chip" data-chip="${pt}" aria-pressed="${active}">
+        ${pt}${rec ? '<span class="rec">REC</span>' : ''}
+      </button>`;
+    }).join('');
+
+    const activeQuests = quests
+      .map((t, idx) => ({ ...t, idx }))
+      .filter(t => p.focus.includes(t.part));
+
+    const focusClears = activeQuests.filter(t => isCleared(p, t)).length;
+    $('clears').textContent = `${focusClears} / ${activeQuests.length} cleared`;
+
+    const gateEl = $('gate');
+    if (p.gateCleared) {
+      gateEl.className = 'gate done';
+      gateEl.innerHTML = `<span><b>DAILY GATE SEALED ✓</b> · +${GATE_BONUS} XP bonus claimed</span><span>${focusClears} / ${GATE_GOAL}</span>`;
+    } else {
+      gateEl.className = 'gate';
+      gateEl.innerHTML = `<span><b>Daily Gate:</b> Clear ${GATE_GOAL} focus quests for <b>+${GATE_BONUS} XP</b></span><span>${Math.min(focusClears, GATE_GOAL)} / ${GATE_GOAL}</span>`;
+    }
+
+    $('tasks').innerHTML = p.focus.map(pt => {
+      const rec = isRecovering(p, pt);
+      const lv = partLevel(p, pt);
+      const tier = overloadTier(p, pt);
+      const statusHtml = rec
+        ? '<span class="pill rec">RECOVERING</span>'
+        : '<span class="pill fresh">RESTED +20% XP</span>';
+      const scaleHtml = tier > 0 ? `<span class="pill scale">LV.${lv} SCALED</span>` : '';
+
+      const rows = activeQuests.filter(t => t.part === pt).map(t => {
+        const goal = questGoal(p, t);
+        const done = isCleared(p, t);
+        const v = done ? goal : Math.min(goal, p.progress[t.id] || 0);
+        const xpVal = questXp(p, t);
+        return `<div class="task">
+          <div>
+            <b>${t.name}<span class="lv ${t.level}">${t.level.toUpperCase()}</span></b>
+            <span class="label">${v} / ${goal} ${t.unit} · +${xpVal} XP</span>
+            <div class="track"><i style="width:${100 * v / goal}%"></i></div>
+          </div>
+          <button class="btn ghost" data-task="${t.idx}" ${done ? 'disabled' : ''}>${done ? 'Cleared ✓' : 'Train ↗'}</button>
+        </div>`;
+      }).join('');
+      return `<div class="partgroup"><div class="parthead"><span>${pt}${scaleHtml}</span>${statusHtml}</div>${rows}</div>`;
+    }).join('');
+
+    const todayNum = day();
+    const cells = [];
+    for (let i = 13; i >= 0; i--) {
+      const dNum = todayNum - i;
+      const entry = p.history[dNum];
+      const dt = new Date(dNum * 86400000).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' });
+      const cls = ['cell'];
+      let status = 'Rest day';
+      if (entry && entry.gate) { cls.push('gate'); status = 'Daily Gate sealed'; }
+      else if (entry && entry.clears > 0) { cls.push('hit'); status = `${entry.clears} quest${entry.clears === 1 ? '' : 's'} cleared`; }
+      if (i === 0) cls.push('today');
+      cells.push(`<div class="${cls.join(' ')}" title="${dt} · ${status}"></div>`);
+    }
+    $('strip').innerHTML = cells.join('');
+
+    $('stats').innerHTML = parts.map(pt => {
+      const pxp = p.partXp[pt] || 0;
+      const lv = partLevel(p, pt);
+      const pct = pxp % 100;
+      return `<div class="stat">
+        <div class="stathead"><span>${pt}</span><strong>LV.${lv}</strong></div>
+        <div class="track"><i style="width:${pct}%"></i></div>
+      </div>`;
+    }).join('');
+
+    const unlockedIds = new Set(unlocked.map(t => t.id));
+    $('titles').innerHTML = TITLES.map(t => {
+      const on = unlockedIds.has(t.id);
+      return `<span class="tbadge ${on ? 'on' : ''}" title="${t.hint}">${on ? '★ ' : ''}${t.name}</span>`;
+    }).join('');
+
+    $('notes').innerHTML = p.notes.map(n => `<li>${esc(n)}</li>`).join('');
+  } else {
+    applyTheme('jade');
+  }
+
+  const players = Object.entries(db).sort((a, b) => b[1].xp - a[1].xp || a[1].name.localeCompare(b[1].name));
+  let place = 0;
+  $('leaders').innerHTML = players.map(([id, h], i) => {
+    ensureProfile(h);
+    const ri = rankInfo(h.xp);
+    if (!i || players[i - 1][1].xp !== h.xp) place = i + 1;
+    return `<tr class="${id === who ? 'me' : ''}">
+      <td>${String(place).padStart(2, '0')}</td>
+      <td>${esc(h.name)}${id === who ? ' · You' : ''}</td>
+      <td><span class="rank-cell"><span class="emblem">${rankEmblem(ri.tier, ri.badge)}</span>${ri.rankName}</span></td>
+      <td>${h.xp}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="4">The guild is empty. Create the first hunter to claim a place.</td></tr>';
+}
+
+/* ---------- THEME EQUIP (ONLY UNLOCKED) & HUD ---------- */
+$('themeList').onclick = e => {
+  const b = e.target.closest('[data-theme-id]');
+  if (!b || !who || b.disabled) return;
+  syncFromStorage();
+  const p = db[who];
+  const t = THEMES.find(x => x.id === b.dataset.themeId);
+  if (!t || p.xp < t.minXp) return;
+  p.theme = t.id;
+  save();
+  render();
+  tell(`Equipped theme: ${t.name}`);
+};
+
+$('rankHud').onclick = () => {
+  $('dossier').scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+
+/* ---------- FOCUS SELECTION ---------- */
+$('presets').onclick = e => {
+  const b = e.target.closest('[data-preset]');
+  if (!b || !who) return;
+  syncFromStorage();
+  const pr = presets.find(x => x.id === b.dataset.preset);
+  if (!pr) return;
+  db[who].focus = [...pr.parts];
+  save();
+  render();
+  tell(`Focus set: ${pr.name} (${pr.parts.join(' + ')})`);
+};
+
+$('customParts').onclick = e => {
+  const b = e.target.closest('[data-chip]');
+  if (!b || !who) return;
+  syncFromStorage();
+  const p = db[who];
+  const pt = b.dataset.chip;
+  if (p.focus.includes(pt)) {
+    if (p.focus.length === 1) {
+      tell('Keep at least 1 body part selected.');
+      return;
+    }
+    p.focus = p.focus.filter(x => x !== pt);
+  } else {
+    p.focus = p.focus.length >= 2 ? [p.focus[1], pt] : [...p.focus, pt];
+  }
+  save();
+  render();
+};
+
+/* ---------- AUTH ---------- */
+function authMode(c) {
+  creating = c;
+  $('authTitle').textContent = c ? 'Create your hunter' : 'Hunter login';
+  $('submitAuth').textContent = c ? 'Create hunter' : 'Log in';
+  $('pass').autocomplete = c ? 'new-password' : 'current-password';
+  $('switchAuth').textContent = c ? 'Already registered? Log in' : 'New here? Create a hunter';
+  $('error').textContent = '';
+}
+
+function openAuth(c) {
+  $('form').reset();
+  authMode(c);
+  auth.showModal();
+}
+
+$('closeAuth').onclick = () => auth.close();
+$('closeFocus').onclick = () => focusBox.close();
+$('switchAuth').onclick = () => authMode(!creating);
+$('account').onclick = () => {
+  if (!who) return openAuth(false);
+  who = '';
+  sessionStorage.removeItem(SESSION);
+  render();
+  tell('Logged out. Your hunter record stays on this device.');
+};
+$('join').onclick = () => (who ? $('daily').scrollIntoView() : openAuth(true));
+$('navQuest').onclick = e => { if (!who) { e.preventDefault(); openAuth(false); } };
+$('menu').onclick = () => { $('menu').setAttribute('aria-expanded', $('nav').classList.toggle('open')); };
+$('nav').onclick = () => { $('nav').classList.remove('open'); $('menu').setAttribute('aria-expanded', 'false'); };
+
+const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+
+async function hash(pass, salt) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 100000 }, key, 256);
+  return hex(new Uint8Array(bits));
+}
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const fail = m => { $('error').textContent = m; };
+  if (!storageOK) return fail('Browser storage is blocked. Turn off private mode and reload.');
+  if (!window.crypto || !crypto.subtle) return fail('Login needs an https link. Open the live website, not the downloaded file.');
+
+  const name = $('nameInput').value.trim();
+  const pass = $('pass').value;
+  const id = 'u:' + name.toLowerCase();
+  if (name.length < 2) return fail('Enter at least 2 characters for your name.');
+
+  $('submitAuth').disabled = true;
+  try {
+    db = read();
+    if (creating) {
+      if (db[id]) return fail('That name is taken. Log in instead.');
+      const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+      db[id] = {
+        name, salt, pass: await hash(pass, salt),
+        xp: 0, streak: 0, best: 0, hearts: 2, day: day(),
+        progress: {}, cleared: {}, trained: false, notes: ['Joined the guild.'],
+        focus: ['Chest', 'Arms'], lastTrained: {}, partXp: {},
+        gateCleared: false, history: {}, gatesTotal: 0, questsTotal: 0,
+        theme: 'jade'
+      };
+      if (!save()) { delete db[id]; return fail('Could not save your hunter.'); }
+    } else if (!db[id] || await hash(pass, db[id].salt) !== db[id].pass) {
+      return fail('Wrong name or password.');
+    }
+    who = id;
+    ensureProfile(db[who]);
+    try { sessionStorage.setItem(SESSION, who); } catch {}
+    auth.close();
+    render();
+    tell('Welcome, ' + db[who].name + '.');
+  } catch (err) {
+    console.error(err);
+    fail('Something went wrong. Reload and try again.');
+  } finally {
+    $('submitAuth').disabled = false;
+  }
+};
+
+/* ---------- FOCUS SESSION, SMART TIMER & REST TIMER ---------- */
+function stepSeconds(t) {
+  if (t.unit === 'sec') return t.step;
+  if (t.unit === 'min') return t.step * 60;
+  return 0;
+}
+
+function formatTime(totalSec) {
+  const s = Math.max(0, Math.ceil(totalSec));
+  return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+function clock() {
+  const t = quests[q];
+  const secs = (elapsed + (start ? Date.now() - start : 0)) / 1000;
+
+  if (restMode) {
+    const remaining = REST_SEC - secs;
+    if (remaining <= 0) {
+      stopTimer();
+      restMode = false;
+      elapsed = 0;
+      beep(true);
+      tell('Rest complete — ready for your next set!');
+      showQuest();
+      clock();
+      return;
+    }
+    $('clock').textContent = formatTime(remaining);
+    return;
+  }
+
+  const target = stepSeconds(t);
+  if (target > 0) {
+    const remaining = target - secs;
+    if (remaining <= 0) {
+      stopTimer();
+      elapsed = 0;
+      $('clock').textContent = '00:00';
+      beep();
+      logStep();
+      return;
+    }
+    $('clock').textContent = formatTime(remaining);
+  } else {
+    $('clock').textContent = formatTime(Math.floor(secs));
+  }
+}
+
+function stopTimer() {
+  if (start) elapsed += Date.now() - start;
+  start = 0;
+  clearInterval(tick);
+  $('timeBtn').textContent = 'Start timer';
+}
+
+function showQuest() {
+  const p = db[who];
+  const t = quests[q];
+  const goal = questGoal(p, t);
+  const done = isCleared(p, t);
+  const v = done ? goal : Math.min(goal, p.progress[t.id] || 0);
+  const timed = stepSeconds(t) > 0;
+
+  $('clock').classList.toggle('rest', restMode);
+  $('focusMode').textContent = restMode
+    ? `Rest timer · ${REST_SEC} sec`
+    : (timed ? `Countdown · ${t.step} ${t.unit}` : 'Focus session');
+  $('focusTitle').textContent = t.name;
+  $('tip').textContent = t.tip;
+  $('focusProgress').textContent = `${v} / ${goal} ${t.unit}`;
+  $('logBtn').textContent = done ? 'Quest cleared ✓' : `Log +${t.step} ${t.unit}`;
+  $('logBtn').disabled = done;
+  $('timeBtn').disabled = done;
+  $('restBtn').hidden = done || timed;
+  $('restBtn').textContent = restMode ? 'Cancel rest' : `Rest ${REST_SEC}s`;
+  $('undoBtn').hidden = done || v <= 0;
+}
+
+function logStep() {
+  syncFromStorage();
+  const p = db[who];
+  if (!p) return;
+  const t = quests[q];
+  rollover(p);
+
+  const goal = questGoal(p, t);
+  const v = p.progress[t.id] || 0;
+  if (!isCleared(p, t) && v < goal) {
+    const oldRank = rankInfo(p.xp).rankName;
+    const oldTopTheme = highestUnlockedTheme(p.xp).id;
+    const oldTitles = new Set(earnedTitles(p).map(x => x.id));
+    const oldPartLv = partLevel(p, t.part);
+
+    p.progress[t.id] = Math.min(goal, v + t.step);
+
+    if (p.progress[t.id] >= goal) {
+      p.cleared[t.id] = true;
+      const gained = questXp(p, t);
+      p.xp += gained;
+      p.questsTotal++;
+      p.partXp[t.part] = (p.partXp[t.part] || 0) + gained;
+      p.lastTrained[t.part] = day();
+      note(p, `${t.name} cleared: +${gained} XP.`);
+
+      const dKey = day();
+      if (!p.history[dKey]) p.history[dKey] = { clears: 0, gate: false };
+      p.history[dKey].clears++;
+
+      if (!p.trained) {
+        p.trained = true;
+        p.streak++;
+        p.best = Math.max(p.best, p.streak);
+        if (p.streak % 3 === 0) p.hearts = Math.min(3, p.hearts + 1);
+      }
+
+      const focusClears = quests.filter(x => p.focus.includes(x.part) && isCleared(p, x)).length;
+      let toastMsg = `Quest cleared! +${gained} XP`;
+
+      if (partLevel(p, t.part) > oldPartLv) {
+        note(p, `${t.part} reached Lv.${partLevel(p, t.part)}!`);
+        toastMsg = `${t.part} leveled up to Lv.${partLevel(p, t.part)}!`;
+      }
+
+      if (!p.gateCleared && focusClears >= GATE_GOAL) {
+        p.gateCleared = true;
+        p.gatesTotal++;
+        p.xp += GATE_BONUS;
+        p.history[dKey].gate = true;
+        note(p, `Daily Gate sealed: +${GATE_BONUS} XP bonus!`);
+        toastMsg = `Daily Gate Sealed! +${GATE_BONUS} XP bonus!`;
+      }
+
+      const newTitles = earnedTitles(p).filter(x => !oldTitles.has(x.id));
+      for (const nt of newTitles) {
+        note(p, `Title unlocked: ${nt.name}!`);
+        toastMsg = `Title unlocked: ★ ${nt.name}!`;
+      }
+
+      const newRank = rankInfo(p.xp).rankName;
+      const newTopTheme = highestUnlockedTheme(p.xp);
+      if (newTopTheme.id !== oldTopTheme) {
+        p.theme = newTopTheme.id;
+        note(p, `Unlocked ${newTopTheme.name} theme!`);
+      }
+      if (newRank !== oldRank) {
+        note(p, `Promoted to Rank ${newRank}!`);
+        toastMsg = newTopTheme.id !== oldTopTheme
+          ? `Rank ${newRank} Reached! ${newTopTheme.name} theme unlocked!`
+          : `Rank Up! You reached Rank ${newRank}!`;
+      }
+      tell(toastMsg);
+    }
+    save();
+  }
+  stopTimer();
+  restMode = false;
+  elapsed = 0;
+  clock();
+  showQuest();
+  render();
+}
+
+$('tasks').onclick = e => {
+  const b = e.target.closest('[data-task]');
+  if (!b) return;
+  syncFromStorage();
+  rollover(db[who]);
+  q = +b.dataset.task;
+  stopTimer();
+  restMode = false;
+  elapsed = 0;
+  showQuest();
+  clock();
+  focusBox.showModal();
+};
+
+$('timeBtn').onclick = () => {
+  if (start) { stopTimer(); return; }
+  start = Date.now();
+  tick = setInterval(clock, 250);
+  $('timeBtn').textContent = 'Pause timer';
+};
+
+$('restBtn').onclick = () => {
+  stopTimer();
+  elapsed = 0;
+  restMode = !restMode;
+  if (restMode) {
+    start = Date.now();
+    tick = setInterval(clock, 250);
+    $('timeBtn').textContent = 'Pause timer';
+  }
+  showQuest();
+  clock();
+};
+
+$('logBtn').onclick = logStep;
+
+$('undoBtn').onclick = () => {
+  syncFromStorage();
+  const p = db[who];
+  const t = quests[q];
+  const v = p.progress[t.id] || 0;
+  if (!isCleared(p, t) && v > 0) {
+    p.progress[t.id] = Math.max(0, v - t.step);
+    save();
+    showQuest();
+    render();
+    tell(`Undid ${t.step} ${t.unit}.`);
+  }
+};
+
+focusBox.addEventListener('close', () => {
+  stopTimer();
+  restMode = false;
+});
+
+/* ---------- 3D SCENE TILT ---------- */
+$('scene').onpointermove = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  e.currentTarget.style.setProperty('--tilt', `${(x * 14).toFixed(1)}deg`);
+};
+$('scene').onpointerleave = e => {
+  e.currentTarget.style.setProperty('--tilt', '0deg');
+};
+
+/* ---------- EXPORT / IMPORT BACKUP ---------- */
+$('exportBtn').onclick = () => {
+  syncFromStorage();
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `arise-hunters-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  tell('Backup downloaded.');
+};
+
+$('importBtn').onclick = () => $('importFile').click();
+
+$('importFile').onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid');
+    db = parsed;
+    if (who && !Object.hasOwn(db, who)) who = '';
+    if (who) ensureProfile(db[who]);
+    if (save()) {
+      render();
+      tell('Backup restored.');
+    }
+  } catch {
+    tell('Could not read that backup file.');
+  }
+};
+
+/* ---------- MULTI-TAB SYNC ---------- */
+window.addEventListener('storage', e => {
+  if (e.key === KEY) {
+    syncFromStorage();
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
